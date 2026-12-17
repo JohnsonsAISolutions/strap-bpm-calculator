@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b5e20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SandX BPM">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>SandX barrels per minute</title>
+<meta name="claude:search" content="A phone-friendly fill-rate calculator for a SandX Cyclone tank's front compartment. Enter a starting inch, an ending inch and the elapsed time; it reads the strap chart, interpolates fractional inches and shows total barrels gained and barrels per minute. Clean rounded cards in green with light and dark modes, a timer, a strap log tab and the full strap chart.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f1,#0d110f);--sf:light-dark(#fff,#171c19);--sf2:light-dark(#eef2ec,#202722);--ink:light-dark(#151a16,#e9eee9);--mute:light-dark(#5f6b62,#97a39a);--line:light-dark(#dde3dc,#2a322c);--y:light-dark(#1b5e20,#5fbf6a);--on:light-dark(#fff,#08210c);--tint:light-dark(#e3f0e3,#16301a);--hi:var(--y);--g:var(--y);--red:light-dark(#c62828,#ef6b6b);--sh:light-dark(0 1px 1.6px rgba(0,0,0,.05),0 1px 1.6px rgba(0,0,0,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:12.8px/1.5 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(9.6px);padding:11.2px 12.8px 8px}
+.bar,main,nav{max-width:448px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:9.6px}
+.bar div{flex:1}
+h1{font-size:17.6px;line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01em}
+header p{margin:1.6px 0 0;font-size:10.4px;color:var(--mute)}
+#thm{width:35.2px;height:35.2px;flex:none;border-radius:50%;background:var(--sf);color:var(--ink);box-shadow:var(--sh);border:1px solid var(--line);display:grid;place-items:center;padding:0}
+#thm svg{width:17.6px;height:17.6px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:3.2px;margin-top:9.6px;background:var(--sf2);border-radius:799.2px;padding:3.2px}
+nav button{height:32px;border-radius:799.2px;background:transparent;color:var(--mute);font-size:12px;font-weight:600}
+nav button[aria-selected=true]{background:var(--sf);color:var(--ink);box-shadow:var(--sh)}
+main{padding:6.4px 12.8px 25.6px}
+#out{background:var(--tint);border-radius:17.6px;padding:16px 14.4px 12.8px;margin-bottom:11.2px}
+#out .big{font-size:44.8px;font-weight:700;line-height:1;color:var(--y);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#out .u{font-size:12px;color:var(--mute);margin-top:3.2px}
+#out dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14.4px 0 0;padding-top:11.2px;border-top:1px solid color-mix(in srgb,var(--y) 20%,transparent)}
+#out dt{font-size:10.4px;color:var(--mute)}#out dd{margin:0;font-size:17.6px;font-weight:600;font-variant-numeric:tabular-nums}
+#err{color:var(--red);font-weight:600;margin:8px 0 0;font-size:11.2px}#err:empty{display:none}
+fieldset{border:0;margin:0 0 9.6px;padding:12.8px;background:var(--sf);border-radius:17.6px;box-shadow:var(--sh)}
+legend{float:left;width:100%;font-weight:600;font-size:12px;margin-bottom:8px;padding:0;color:var(--mute)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;clear:both}
+label{display:block;font-size:10.4px;color:var(--mute);margin-bottom:3.2px}
+input[type=number]{width:100%;font:600 20.8px system-ui,Roboto,sans-serif;padding:6.4px 11.2px;height:44.8px;border:1px solid var(--line);border-radius:11.2px;background:var(--sf2);color:var(--ink);font-variant-numeric:tabular-nums;transition:border-color .15s,background .15s}
+input[type=number]:focus{outline:0;border-color:var(--y);background:var(--sf);box-shadow:0 0 0 2.4px color-mix(in srgb,var(--y) 25%,transparent)}
+.ir{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px;clear:both}
+select{width:100%;height:44.8px;font:600 17.6px system-ui,Roboto,sans-serif;padding:0 32px 0 11.2px;border:1px solid var(--line);border-radius:11.2px;background:var(--sf2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23889' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9.6px center/16px;color:var(--ink);appearance:none;-webkit-appearance:none}
+select:focus{outline:0;border-color:var(--y);box-shadow:0 0 0 2.4px color-mix(in srgb,var(--y) 25%,transparent)}
+select.off{opacity:.35}
+.read{font-size:10.4px;color:var(--mute);margin:6.4px 1.6px 0}.read:empty{display:none}
+button{font:600 12.8px system-ui,Roboto,sans-serif;height:41.6px;width:100%;border:0;border-radius:12.8px;background:var(--y);color:var(--on);cursor:pointer;transition:filter .15s,transform .1s}
+button:active{transform:scale(.98)}
+button:focus-visible{outline:1.6px solid var(--y);outline-offset:1.6px}
+button.alt,#clr,#save,#apk{background:var(--sf2);color:var(--ink)}
+#save,#apk{margin-top:6.4px}
+#tw{clear:both}
+#clock{font-size:38.4px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1;margin-bottom:8px;letter-spacing:-.01em}
+#go.on{background:var(--red);color:#fff}
+#logb{margin-top:12.8px}
+#logb:disabled{opacity:.35}
+details{margin-top:12.8px;background:var(--sf);border-radius:17.6px;padding:11.2px 12.8px;box-shadow:var(--sh)}
+summary{font-weight:600;cursor:pointer;min-height:25.6px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6.4px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:4.8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:500}
+td:first-child,th:first-child{text-align:left;font-weight:600}
+.flag{color:var(--red)}
+.ent{background:var(--sf);border-radius:16px;padding:11.2px 12.8px;margin-bottom:8px;box-shadow:var(--sh)}
+.ent h3{margin:0 0 6.4px;font-size:11.2px;font-weight:600;color:var(--mute)}
+.ent .k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.2px 8px;font-size:12px}
+.ent .k b{font-size:17.6px;font-weight:600;color:var(--y)}
+.ent button{height:32px;margin-top:8px;font-size:11.2px;background:var(--sf2);color:var(--ink)}
+.ent button.sure,#wipe.sure{background:var(--red);color:#fff}
+.lt{display:grid;grid-template-columns:1fr 1fr;gap:6.4px;margin-bottom:9.6px}
+nav{grid-template-columns:1fr 1fr 1fr!important}
+main{zoom:var(--z,1)}
+.set{background:var(--sf);border-radius:17.6px;padding:6px 12.8px;box-shadow:var(--sh);margin-bottom:9.6px}
+.set h2{font-size:12px;color:var(--mute);font-weight:600;margin:8px 0 2px}
+.cr{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.cr:last-child{border-bottom:0}
+.cr span{flex:1;font-size:13.6px}
+.cr input[type=color]{width:44px;height:36px;border:1px solid var(--line);border-radius:10px;padding:2px;background:var(--sf2);cursor:pointer}
+.cr button{width:auto;height:32px;padding:0 10px;font-size:12px;background:var(--sf2);color:var(--mute)}
+#zr{width:100%;accent-color:var(--y);height:32px}
+.zl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.fb{display:grid;gap:8px}
+.fb select{height:44px;font-size:15px}
+.fa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6.4px}
+.fa input{height:41.6px;border:1px solid var(--line);border-radius:11.2px;background:var(--sf2);color:var(--ink);font:500 15px system-ui,Roboto,sans-serif;padding:0 11px}
+.fa input:focus{outline:0;border-color:var(--y)}
+.fa button{width:auto;padding:0 14px}
+.fb .lt{margin:0}
+button:disabled{opacity:.4;cursor:default}
+#fdel.sure{background:var(--red);color:#fff}
+.dest{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--mute)}
+.dest select{height:38px;font-size:14px;flex:1;background-color:var(--sf)}
+.ent .mv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6.4px;margin-top:8px;align-items:center}
+.ent .mv select{height:36px;font-size:13px;background-color:var(--sf2)}
+.ent .mv button{margin:0;height:36px}
+.ent h3 em{font-style:normal;font-weight:500;color:var(--y);margin-left:6px}
+small{display:block;color:var(--mute);font-size:10.4px;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>{const k='sandx-theme';let m='auto';try{m=localStorage.getItem(k)||'auto'}catch(e){}const I={auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',dark:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};const ap=()=>{const r=document.documentElement;if(m==='auto')r.removeAttribute('data-theme');else r.dataset.theme=m;const b=document.getElementById('thm');if(b){b.querySelector('svg').innerHTML=I[m];b.setAttribute('aria-label','Theme: '+m)}};ap();addEventListener('DOMContentLoaded',()=>{ap();document.getElementById('thm').addEventListener('click',()=>{m={auto:'light',light:'dark',dark:'auto'}[m];try{localStorage.setItem(k,m)}catch(e){}ap()})})}</script>
+</head>
+<body>
+<header><div class="bar"><div><h1>SandX barrels per minute</h1><p>Cyclone front compartment</p></div><button type="button" id="thm" aria-label="Theme: auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></div>
+<nav role="tablist"><button type="button" role="tab" id="tc" aria-selected="true">Calculator</button><button type="button" role="tab" id="tl" aria-selected="false">Log (0)</button><button type="button" role="tab" id="ts" aria-selected="false">Settings</button></nav></header>
+<main>
+<div id="calcV">
+
+<fieldset>
+  <legend>Timer</legend>
+  <div id="tw"><div id="clock">0:00</div>
+  <div class="row"><button id="go" type="button">Start timer</button><button id="rst" type="button" class="alt">Reset</button></div></div>
+</fieldset>
+
+<fieldset>
+  <legend>Time it took</legend>
+  <div class="row">
+    <div><label for="m">Minutes</label><input type="number" id="m" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+    <div><label for="sec">Seconds</label><input type="number" id="sec" inputmode="numeric" min="0" step="1" placeholder="0"></div>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>Starting inch</legend>
+  <div class="ir"><div><label for="s">Inches</label><input type="number" id="s" inputmode="decimal" min="1" max="87" step="any" placeholder="0"></div><div><label for="sf">Fraction</label><select id="sf"></select></div></div>
+  <p class="read" id="sr"></p>
+</fieldset>
+
+<fieldset>
+  <legend>Ending inch</legend>
+  <div class="ir"><div><label for="e">Inches</label><input type="number" id="e" inputmode="decimal" min="1" max="87" step="any" placeholder="0"></div><div><label for="ef">Fraction</label><select id="ef"></select></div></div>
+  <p class="read" id="er"></p>
+</fieldset>
+
+<section id="out" aria-live="polite">
+  <div class="big" id="bpm">0.00</div><div class="u">barrels per minute</div>
+  <dl>
+    <div><dt>Barrels gained</dt><dd id="tot">0.00</dd></div>
+    <div><dt>Barrels per hour</dt><dd id="bph">0</dd></div>
+  </dl>
+  <p id="err"></p>
+  <button id="logb" type="button" disabled>Log strap</button>
+  <label class="dest">Save to <select id="dest"></select></label>
+</section>
+
+
+<button id="clr" type="button">Clear</button>
+
+<details>
+  <summary>Strap chart (inches 1 to 87)</summary>
+  <div class="scroll"><table><thead><tr><th>Inch</th><th>BBL</th><th>Change/BBL</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <small>Read from the photo of the chart on the unit. Rows 88 and up are torn off. Fractions of an inch use that inch's change: 40⅜ = BBL at 40 + ⅜ × change at 41. <span class="flag">Red</span> = the printed change was hard to read or disagrees with the BBL column; the calculator uses the BBL column.</small>
+</details>
+</div>
+<div id="logV" hidden>
+<div class="set fb"><h2>Folder</h2><select id="fsel" aria-label="Show folder"></select>
+<div class="fa"><input id="fname" type="text" maxlength="40" placeholder="Folder name" aria-label="Folder name"><button id="fadd" type="button">Add</button></div>
+<div class="lt"><button id="fren" type="button" class="alt">Rename this folder</button><button id="fdel" type="button" class="alt">Delete folder</button></div>
+<p class="read" id="fmsg"></p></div>
+<div class="lt"><button id="copy" type="button">Copy log</button><button id="wipe" type="button" class="alt">Delete shown</button></div>
+<div id="ents"></div>
+<small>Logs are saved on this phone, in this browser.</small>
+</div>
+<div id="setV" hidden>
+<div class="set"><h2>Colors</h2><div id="cols"></div></div>
+<div class="set"><h2>Card size</h2><input type="range" id="zr" min="70" max="140" step="5" value="100" aria-label="Card size"><div class="zl"><span>Smaller</span><b id="zv">100%</b><span>Bigger</span></div></div>
+<button id="resetAll" type="button" class="alt">Reset all to default</button>
+<p class="read" style="margin-top:12px">Android phone? You can also install the <a href="SandX-BPM.apk" style="color:var(--y)">Android app (APK)</a>.</p>
+<small>Settings are saved on this phone. Colors apply in both light and dark mode.</small>
+</div>
+</main>
+<script>
+{
+const B=[78.34,79.37,80.97,82.60,84.23,85.86,87.49,89.12,90.75,92.38,94.01,95.64,97.27,98.90,100.53,102.16,103.79,105.42,107.05,108.68,110.31,111.94,113.57,115.20,116.83,118.46,120.09,121.72,123.35,124.98,126.61,128.24,129.87,131.50,133.13,134.76,136.39,138.02,139.67,141.32,142.97,144.62,146.27,147.92,149.57,151.22,152.87,154.52,156.16,157.80,159.44,161.08,162.72,164.35,165.98,167.61,169.24,170.87,172.50,174.13,175.76,177.39,179.02,180.65,182.28,183.91,185.54,187.17,188.78,190.39,192.00,193.61,195.22,196.83,198.44,200.05,201.65,203.25,204.85,206.44,208.03,209.62,211.20,212.78,214.36,215.93,217.50];
+const MAX=B.length, FLAG=[1,61,62,63,64,65,66,67,69,70];
+const $=i=>document.getElementById(i);
+const F=[['0','0'],['0.125','⅛'],['0.25','¼'],['0.375','⅜'],['0.5','½'],['0.625','⅝'],['0.75','¾'],['0.875','⅞']];
+for(const p of['s','e'])$(p+'f').innerHTML=F.map(([v,t])=>`<option value="${v}">${v==='0'?'0':t+' in'}</option>`).join('');
+const chg=n=>n<2?0.34:B[n-1]-B[n-2];
+$('tb').innerHTML=B.map((b,i)=>`<tr><td>${i+1}</td><td>${b.toFixed(2)}</td><td${FLAG.includes(i+1)?' class="flag"':''}>${i===0?'0.34':chg(i+1).toFixed(2)}</td></tr>`).join('');
+const bbl=x=>{const n=Math.floor(x),f=x-n;return f===0?B[n-1]:B[n-1]+f*(B[n]-B[n-1])};
+const inch=p=>{const raw=$(p).value.trim();if(raw==='')return null;const w=parseFloat(raw);if(isNaN(w))return null;const dec=raw.includes('.');$(p+'f').classList.toggle('off',dec);return dec?w:w+parseFloat($(p+'f').value)};
+const fmt=x=>{const n=Math.floor(x),f=Math.round((x-n)*1000)/1000,m={0.125:' ⅛',0.25:' ¼',0.375:' ⅜',0.5:' ½',0.625:' ⅝',0.75:' ¾',0.875:' ⅞'};return n+(f===0?'':m[f]||String(f).slice(1))};
+function calc(){
+  let err='';const s=inch('s'),e=inch('e');
+  const t=(parseFloat($('m').value)||0)+(parseFloat($('sec').value)||0)/60;
+  const ok=x=>x!==null&&x>=1&&x<=MAX;
+  $('sr').textContent=ok(s)?`${fmt(s)} in = ${bbl(s).toFixed(2)} bbl`:'';
+  $('er').textContent=ok(e)?`${fmt(e)} in = ${bbl(e).toFixed(2)} bbl`:'';
+  let tot=0,bpm=0;cur=null;
+  if((s!==null&&!ok(s))||(e!==null&&!ok(e)))err=`Chart covers 1 to ${MAX} inches.`;
+  else if(ok(s)&&ok(e)){tot=bbl(e)-bbl(s);if(t>0)bpm=tot/t;else err='Enter the time it took.';if(tot<0)err='Ending inch is below starting inch (level dropped).'}
+  $('tot').textContent=tot.toFixed(2);$('bpm').textContent=bpm.toFixed(2);$('bph').textContent=Math.round(bpm*60);$('err').textContent=err;if(!err&&ok(s)&&ok(e)&&t>0)cur={s,e,t,tot,bpm};$('logb').disabled=!cur;
+}
+let cur=null,log=[];const LK='sandx-log',FK='sandx-folders';
+try{log=JSON.parse(localStorage.getItem(LK)||'[]')}catch(e){}
+let fol=[{id:'g',name:'General'}],view='all',dest='g';
+try{const f=JSON.parse(localStorage.getItem(FK)||'null');if(f&&f.list?.length){fol=f.list;view=f.view||'all';dest=f.dest||'g'}}catch(e){}
+const saveLog=()=>{try{localStorage.setItem(LK,JSON.stringify(log));localStorage.setItem(FK,JSON.stringify({list:fol,view,dest}))}catch(e){}};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const tfmt=t=>{const s=Math.round(t*60);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const stamp=ms=>new Date(ms).toLocaleString([], {year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const fid=x=>fol.some(f=>f.id===x.f)?x.f:'g';
+const fname=id=>(fol.find(f=>f.id===id)||fol[0]).name;
+const shown=()=>view==='all'?log:log.filter(x=>fid(x)===view);
+const opts=(sel,all)=>(all?[`<option value="all"${sel==='all'?' selected':''}>All folders (${log.length})</option>`]:[]).concat(fol.map(f=>`<option value="${esc(f.id)}"${f.id===sel?' selected':''}>${esc(f.name)}${all?' ('+log.filter(x=>fid(x)===f.id).length+')':''}</option>`)).join('');
+function drawLog(){
+  if(view!=='all'&&!fol.some(f=>f.id===view))view='all';if(!fol.some(f=>f.id===dest))dest='g';
+  $('tl').textContent='Log ('+log.length+')';
+  $('fsel').innerHTML=opts(view,1);$('dest').innerHTML=opts(dest,0);
+  $('fren').disabled=$('fdel').disabled=view==='all';$('fdel').disabled=view==='all'||view==='g';
+  const L=shown();
+  $('ents').innerHTML=L.length?L.slice().reverse().map(x=>`<div class="ent"><h3>${esc(stamp(x.at))}${view==='all'?`<em>${esc(fname(fid(x)))}</em>`:''}</h3><div class="k"><span>${esc(fmt(x.s))} → ${esc(fmt(x.e))} in</span><span>Time ${esc(tfmt(x.t))}</span><span><b>${x.tot.toFixed(2)}</b> bbl</span><span><b>${x.bpm.toFixed(2)}</b> bbl/min</span></div><div class="mv"><select data-mv="${x.at}" aria-label="Move to folder">${opts(fid(x),0)}</select><button type="button" data-at="${x.at}">Delete</button></div></div>`).join(''):'<p class="read">No straps in this folder yet. Fill in a strap on the Calculator tab and tap Log strap.</p>';
+}
+const fmsg=t=>{$('fmsg').textContent=t;setTimeout(()=>$('fmsg').textContent='',2500)};
+$('fsel').addEventListener('change',()=>{view=$('fsel').value;if(view!=='all')dest=view;saveLog();drawLog()});
+$('dest').addEventListener('change',()=>{dest=$('dest').value;saveLog()});
+$('fadd').addEventListener('click',()=>{const n=$('fname').value.trim();if(!n)return fmsg('Type a folder name first.');const id='f'+Date.now();fol.push({id,name:n});view=dest=id;$('fname').value='';saveLog();drawLog();fmsg('Folder "'+n+'" added. New straps save here.')});
+$('fren').addEventListener('click',()=>{const n=$('fname').value.trim();const f=fol.find(f=>f.id===view);if(!f)return;if(!n)return fmsg('Type the new name in the box above.');f.name=n;$('fname').value='';saveLog();drawLog();fmsg('Folder renamed.')});
+$('fdel').addEventListener('click',()=>{const b=$('fdel');if(view==='all'||view==='g')return;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again: delete folder';setTimeout(()=>{b.classList.remove('sure');b.textContent='Delete folder'},4000);return}const n=fname(view);log.forEach(x=>{if(x.f===view)x.f='g'});fol=fol.filter(f=>f.id!==view);view='g';b.classList.remove('sure');b.textContent='Delete folder';saveLog();drawLog();fmsg('Deleted "'+n+'". Its straps moved to '+fname('g')+'.')});
+$('ents').addEventListener('change',e=>{const at=e.target.dataset.mv;if(!at)return;const x=log.find(x=>String(x.at)===at);if(x){x.f=e.target.value;saveLog();drawLog()}});
+const CK='sandx-custom';let cu={};try{cu=JSON.parse(localStorage.getItem(CK)||'{}')}catch(e){}
+const CV=[['y','Buttons and highlights','#1b5e20'],['tint','Results card','#e3f0e3'],['bg','Background','#f2f4f1'],['sf','Cards','#ffffff'],['sf2','Input boxes','#eef2ec'],['ink','Text','#151a16']];
+const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+function applyCu(){const r=document.documentElement.style;for(const [k] of CV){if(cu[k])r.setProperty('--'+k,cu[k]);else r.removeProperty('--'+k)}if(cu.y)r.setProperty('--on',lum(cu.y)>.4?'#111':'#fff');else r.removeProperty('--on');r.setProperty('--z',(cu.z||100)/100);try{localStorage.setItem(CK,JSON.stringify(cu))}catch(e){}}
+function drawSet(){const t=document.createElement('i');document.body.appendChild(t);const hex=k=>{t.style.color='var(--'+k+')';const m=getComputedStyle(t).color.match(/\d+/g)||[0,0,0];return '#'+m.slice(0,3).map(x=>(+x).toString(16).padStart(2,'0')).join('')};
+$('cols').innerHTML=CV.map(([k,t,d])=>`<label class="cr"><span>${t}</span><input type="color" id="c-${k}" data-k="${k}" value="${cu[k]||hex(k)}"><button type="button" data-r="${k}">Reset</button></label>`).join('');
+t.remove();$('zr').value=cu.z||100;$('zv').textContent=(cu.z||100)+'%'}
+$('cols').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;cu[k]=e.target.value;applyCu()});
+$('cols').addEventListener('click',e=>{const k=e.target.dataset?.r;if(!k)return;e.preventDefault();delete cu[k];applyCu();drawSet()});
+$('zr').addEventListener('input',()=>{cu.z=+$('zr').value;$('zv').textContent=cu.z+'%';applyCu()});
+$('resetAll').addEventListener('click',()=>{cu={};applyCu();drawSet()});
+applyCu();
+function tab(n){for(const [v,b] of [['calc','tc'],['log','tl'],['set','ts']]){$(v+'V').hidden=n!==v;$(b).setAttribute('aria-selected',n===v)}if(n==='log')drawLog();if(n==='set')drawSet()}
+$('tc').addEventListener('click',()=>tab('calc'));$('tl').addEventListener('click',()=>tab('log'));$('ts').addEventListener('click',()=>tab('set'));
+$('logb').addEventListener('click',()=>{if(!cur)return;log.push({at:Date.now(),f:dest,...cur});saveLog();drawLog();$('logb').textContent='Logged ✓';setTimeout(()=>$('logb').textContent='Log strap',1500)});
+$('ents').addEventListener('click',e=>{const b=e.target.closest('button[data-at]');if(!b)return;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to delete';return}log=log.filter(x=>String(x.at)!==b.dataset.at);saveLog();drawLog()});
+$('wipe').addEventListener('click',()=>{const b=$('wipe');if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to delete shown';return}const S=new Set(shown());log=log.filter(x=>!S.has(x));saveLog();b.classList.remove('sure');b.textContent='Delete shown';drawLog()});
+$('copy').addEventListener('click',async()=>{const txt=['Folder,Date/time,Start in,End in,Time,BBL,BBL/min',...shown().map(x=>[fname(fid(x)).replace(/,/g,' '),stamp(x.at).replace(/,/g,''),fmt(x.s),fmt(x.e),tfmt(x.t),x.tot.toFixed(2),x.bpm.toFixed(2)].join(','))].join('\n');try{if(window.AndroidApp)AndroidApp.copy(txt);else await navigator.clipboard.writeText(txt);$('copy').textContent='Copied ✓'}catch(e){$('copy').textContent='Copy failed'}setTimeout(()=>$('copy').textContent='Copy log',1500)});
+drawLog();
+document.addEventListener('input',calc);document.addEventListener('change',calc);
+$('clr').addEventListener('click',()=>{for(const i of['s','e','m','sec'])$(i).value='';$('sf').value='0';$('ef').value='0';calc()});
+calc();
+let t0=null,acc=0,iv=null;
+const ST='sandx-timer';
+const el=()=>acc+(t0?Date.now()-t0:0);
+const keep=()=>{try{localStorage.setItem(ST,JSON.stringify({t0,acc}))}catch(e){}};
+function show(fill){const s=Math.floor(el()/1000),m=Math.floor(s/60),r=s%60;$('clock').textContent=m+':'+String(r).padStart(2,'0');}
+function run(on){clearInterval(iv);$('go').classList.toggle('on',on);$('go').textContent=on?'Stop timer':(acc?'Resume timer':'Start timer');if(on)iv=setInterval(()=>show(1),250)}
+$('go').addEventListener('click',()=>{if(t0){acc=el();t0=null;run(false);show(1)}else{t0=Date.now();run(true);show(1)}keep()});
+const reset=()=>{t0=null;acc=0;run(false);$('clock').textContent='0:00';keep()};
+$('rst').addEventListener('click',reset);
+document.addEventListener('visibilitychange',()=>{if(t0)show(1)});
+try{const d=JSON.parse(localStorage.getItem(ST)||'{}');acc=d.acc||0;t0=d.t0||null;if(t0||acc){run(!!t0);show(1)}}catch(e){}
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))</script>
+</body>
+</html>
