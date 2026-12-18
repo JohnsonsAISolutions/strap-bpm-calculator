@@ -7,3 +7,5 @@ Calculator for a SandX Cyclone front-compartment strap chart (inches 1 to 87): e
 - Android (Chrome): menu → Install app / Add to Home screen
 
 After the first visit it works fully offline. An Android APK (`SandX-BPM.apk`) is also included.
+
+**Galaxy Watch / Wear OS:** `BBL-min-Watch.apk` is a separate watch app (calculator + timer). Install it with a phone app such as Wear Installer 2 or Bugjaeger over the watch's Wireless debugging.
