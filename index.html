@@ -121,6 +121,16 @@ small{display:block;color:var(--mute);font-size:10.4px;margin-top:8px}
 #blogb:disabled{opacity:.35}
 #bclr{background:var(--sf2);color:var(--ink)}
 #bwipe.sure,#bfdel.sure{background:var(--red);color:#fff}
+.tmr{position:sticky;top:var(--hh,96px);z-index:4;padding:8px 12.8px 10px;box-shadow:0 6px 14px -6px rgba(0,0,0,.35)}
+.tmr legend{margin-bottom:2px}
+.tg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;clear:both}
+.tg #clock,.tg #gclock,.tg #bclock{font-size:30px;margin:0;text-align:left;min-width:3.2em}
+.tg .row button{height:38px}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:11.2px;background:var(--sf2);color:var(--ink);font:500 13px system-ui,Roboto,sans-serif;padding:8px 10px;resize:vertical}
+textarea:focus{outline:0;border-color:var(--y)}
+.bk{display:grid;gap:8px;padding-bottom:10px}
+.bk input[type=file]{font-size:12px;color:var(--mute)}
+.bk .row select{height:41.6px;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>{const k='sandx-theme';let m='auto';try{m=localStorage.getItem(k)||'auto'}catch(e){}const I={auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',dark:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};const ap=()=>{const r=document.documentElement;if(m==='auto')r.removeAttribute('data-theme');else r.dataset.theme=m;const b=document.getElementById('thm');if(b){b.querySelector('svg').innerHTML=I[m];b.setAttribute('aria-label','Theme: '+m)}};ap();addEventListener('DOMContentLoaded',()=>{ap();document.getElementById('thm').addEventListener('click',()=>{m={auto:'light',light:'dark',dark:'auto'}[m];try{localStorage.setItem(k,m)}catch(e){}ap()})})}</script>
@@ -134,14 +144,14 @@ small{display:block;color:var(--mute);font-size:10.4px;margin-top:8px}
 <button type="button" class="pick" id="pS"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 13h14M9 7h2M9 9.5h2"/></svg></div><div><b>SandX barrels per minute</b><span>Cyclone front compartment fill rate</span><em id="pSl"></em></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
 <button type="button" class="pick" id="pG"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/><circle cx="12" cy="16" r="1.4" fill="currentColor"/><path d="M4 20h16"/></svg></div><div><b>Gas rate</b><span>MCF/hr and MCF/D from two meter readings</span><em id="pGl"></em></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
 <button type="button" class="pick" id="pB"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="7" ry="2.5"/><path d="M5 5v14c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5"/><path d="M5 14c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></div><div><b>Gas buster barrels per minute</b><span>500 BBL corrugated tank fill rate</span><em id="pBl"></em></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
-<p class="read" style="margin-top:12px">Galaxy Watch? Get the <a href="Field-Calc-Watch.apk" style="color:var(--y)">watch app</a>.</p>
+<p class="read" style="margin-top:12px">Get the <a href="FieldCalc.apk" style="color:var(--y)">Android app</a> or the <a href="Field-Calc-Watch.apk" style="color:var(--y)">Galaxy Watch app</a>.</p>
 <small>Each calculator keeps its own log. Colors and card size in Settings apply to all of them.</small>
 </div>
 <div id="calcV" hidden>
 
-<fieldset>
+<fieldset class="tmr">
   <legend>Timer</legend>
-  <div id="tw"><div id="clock">0:00</div>
+  <div id="tw" class="tg"><div id="clock">0:00</div>
   <div class="row"><button id="go" type="button">Start timer</button><button id="rst" type="button" class="alt">Reset</button></div></div>
 </fieldset>
 
@@ -195,6 +205,12 @@ small{display:block;color:var(--mute);font-size:10.4px;margin-top:8px}
 <small>Logs are saved on this phone, in this browser.</small>
 </div>
 <div id="gasV" hidden>
+<fieldset class="tmr">
+  <legend>Timer</legend>
+  <div class="tg"><div id="gclock">0:00:00</div>
+  <div class="row"><button id="ggo" type="button">Start timer</button><button id="grst" type="button" class="alt">Reset</button></div></div>
+  <button id="guse" type="button" class="alt" style="margin-top:6.4px;height:34px" hidden>Use timer for hours</button>
+</fieldset>
 <fieldset>
   <legend>Reading 1</legend>
   <div class="one"><label for="g1">Accumulated volume (MCF)</label><input type="number" id="g1" inputmode="decimal" min="0" step="any" placeholder="0"></div>
@@ -222,12 +238,6 @@ small{display:block;color:var(--mute);font-size:10.4px;margin-top:8px}
   <button id="glogb" type="button" disabled>Log reading</button>
 </section>
 <button id="gclr" type="button" class="alt">Clear</button>
-<fieldset style="margin-top:12.8px">
-  <legend>Timer</legend>
-  <div id="gclock">0:00:00</div>
-  <div class="row"><button id="ggo" type="button">Start timer</button><button id="grst" type="button" class="alt">Reset</button></div>
-  <button id="guse" type="button" class="alt" style="margin-top:6.4px" hidden>Use timer for hours</button>
-</fieldset>
 <small>MCF/hr = (reading 2 − reading 1) ÷ hours. MCF/D = MCF/hr × 24.</small>
 </div>
 <div id="glogV" hidden>
@@ -236,10 +246,10 @@ small{display:block;color:var(--mute);font-size:10.4px;margin-top:8px}
 <small>Logs are saved on this phone, in this browser.</small>
 </div>
 <div id="bcalcV" hidden>
-<fieldset>
+<fieldset class="tmr">
   <legend>Timer</legend>
-  <div id="bclock">0:00</div>
-  <div class="row"><button id="bgo" type="button">Start timer</button><button id="brst" type="button" class="alt">Reset</button></div>
+  <div class="tg"><div id="bclock">0:00</div>
+  <div class="row"><button id="bgo" type="button">Start timer</button><button id="brst" type="button" class="alt">Reset</button></div></div>
 </fieldset>
 <fieldset>
   <legend>Time it took</legend>
@@ -287,6 +297,14 @@ small{display:block;color:var(--mute);font-size:10.4px;margin-top:8px}
 <div id="setV" hidden>
 <div class="set"><h2>Colors</h2><div id="cols"></div></div>
 <div class="set"><h2>Card size</h2><input type="range" id="zr" min="70" max="140" step="5" value="100" aria-label="Card size"><div class="zl"><span>Smaller</span><b id="zv">100%</b><span>Bigger</span></div></div>
+<div class="set bk"><h2>Backup &amp; restore</h2>
+<p class="read" id="bkLast">Saves the logs, folders and settings of all three calculators in one file.</p>
+<div class="lt" style="margin:0"><button id="bkSave" type="button">Save backup file</button><button id="bkCopy" type="button" class="alt">Copy backup</button></div>
+<label for="bkFile">Restore from a backup file</label><input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain">
+<label for="bkText">Or paste a backup, or a log copied with Copy log</label><textarea id="bkText" placeholder="Paste here"></textarea>
+<div class="row"><select id="bkInto" aria-label="Copied log is from"><option value="">Copied log is from…</option><option value="sandx">SandX</option><option value="gb">Gas buster</option><option value="gas">Gas rate</option></select><button id="bkRestore" type="button">Restore</button></div>
+<p class="read" id="bkMsg"></p>
+<small style="margin-top:0">Restoring adds to what's already here; nothing is deleted. Entries already on the phone are skipped.</small></div>
 <button id="resetAll" type="button" class="alt">Reset all to default</button>
 <small>Settings are saved on this phone. Colors apply in both light and dark mode.</small>
 </div>
@@ -488,6 +506,51 @@ $('brst').addEventListener('click',()=>{t0=null;acc=0;run(false);show();keep()})
 document.addEventListener('visibilitychange',()=>{if(t0)show()});
 try{const d=JSON.parse(localStorage.getItem(ST)||'{}');acc=d.acc||0;t0=d.t0||null;if(t0||acc){run(!!t0);show()}}catch(e){}
 bcalc();drawLog();
+}
+
+{const hh=()=>{const z=(cu.z||100)/100;document.documentElement.style.setProperty('--hh',(document.querySelector('header').offsetHeight/z)+'px')};addEventListener('resize',hh);addEventListener('hashchange',()=>setTimeout(hh,0));new ResizeObserver(hh).observe(document.querySelector('header'));$('zr').addEventListener('input',hh);hh();}
+{
+const BK=['sandx-log','sandx-folders','gasrate-log','gasbuster-log','gasbuster-folders','sandx-custom','sandx-theme'];
+const LB='fieldcalc-lastbackup';
+const msg=t=>{$('bkMsg').textContent=t};
+const lastB=()=>{let t=null;try{t=+localStorage.getItem(LB)}catch(e){}$('bkLast').textContent=t?'Last backup: '+stamp(t)+'. Saves the logs, folders and settings of all three calculators.':'No backup yet. A backup saves the logs, folders and settings of all three calculators in one file.'};
+const make=()=>{const data={};for(const k of BK){try{const v=localStorage.getItem(k);if(v!==null)data[k]=k==='sandx-theme'?v:JSON.parse(v)}catch(e){}}return JSON.stringify({app:'field-calc',v:1,at:Date.now(),data})};
+const fnm=()=>{const d=new Date();return 'field-calc-backup-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json'};
+const mark=()=>{try{localStorage.setItem(LB,Date.now())}catch(e){}lastB()};
+async function saveFile(name,text){
+  if(window.AndroidApp&&AndroidApp.saveFile)return AndroidApp.saveFile(name,text);
+  if(window.claude?.use){const d=await window.claude.use('downloads');if(d){await d.save({filename:name,data:text});return 'Saved '+name+'.'}}
+  const u=URL.createObjectURL(new Blob([text],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return 'Saved '+name+' to your Downloads.'}
+$('bkSave').addEventListener('click',async()=>{msg('Saving…');try{const r=await saveFile(fnm(),make());if(r&&!/^Could not/.test(r))mark();msg(r||'Saved.')}catch(e){msg(e?.code==='declined'?'Save cancelled.':'Could not save the file. Use Copy backup and paste it into a note or email instead.')}});
+$('bkCopy').addEventListener('click',async()=>{const t=make();try{if(window.AndroidApp)AndroidApp.copy(t);else await navigator.clipboard.writeText(t);mark();msg('Backup copied. Paste it into a note, text or email to keep it safe.')}catch(e){msg('Copy failed.')}});
+$('bkFile').addEventListener('change',async()=>{const f=$('bkFile').files[0];if(!f)return;$('bkText').value=await f.text();msg('File loaded. Tap Restore.')});
+const FRM={'⅛':.125,'¼':.25,'⅜':.375,'½':.5,'⅝':.625,'¾':.75,'⅞':.875};
+const pin=x=>{const m=String(x).trim().match(/^(\d+(?:\.\d+)?)\s*([⅛¼⅜½⅝¾⅞])?$/);return m?parseFloat(m[1])+(FRM[m[2]]||0):NaN};
+const pt=x=>{const m=String(x).trim().match(/^(\d+):(\d\d)$/);return m?+m[1]+(+m[2])/60:NaN};
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const wr=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function mergeLog(k,arr){const cur=rd(k)||[];const have=new Set(cur.map(x=>x.at));let n=0;for(const x of arr||[]){if(x&&x.at&&!have.has(x.at)){cur.push(x);have.add(x.at);n++}}cur.sort((a,b)=>a.at-b.at);wr(k,cur);return n}
+function mergeFol(k,f){if(!f||!f.list)return;const cur=rd(k)||{list:[{id:'g',name:'General'}],view:'all',dest:'g'};for(const x of f.list)if(!cur.list.some(y=>y.id===x.id))cur.list.push(x);wr(k,cur)}
+function folderId(k,name){const cur=rd(k)||{list:[{id:'g',name:'General'}],view:'all',dest:'g'};let f=cur.list.find(x=>x.name===name);if(!f){f={id:'f'+Date.now()+Math.floor(Math.random()*1e4),name};cur.list.push(f);wr(k,cur)}return f.id}
+function restore(){
+  const txt=$('bkText').value.trim();if(!txt)return msg('Pick a backup file or paste a backup first.');
+  let j=null;try{j=JSON.parse(txt)}catch(e){}
+  if(j&&j.app==='field-calc'&&j.data){const d=j.data;let n=0;
+    n+=mergeLog('sandx-log',d['sandx-log']);n+=mergeLog('gasrate-log',d['gasrate-log']);n+=mergeLog('gasbuster-log',d['gasbuster-log']);
+    mergeFol('sandx-folders',d['sandx-folders']);mergeFol('gasbuster-folders',d['gasbuster-folders']);
+    if(d['sandx-custom']&&!localStorage.getItem('sandx-custom'))wr('sandx-custom',d['sandx-custom']);
+    return done(n)}
+  const L=txt.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const h=L.shift()||'';const into=$('bkInto').value;let n=0,bad=0;const now=Date.now();
+  const when=(s,i)=>{const t=Date.parse(s);return isNaN(t)?now-(L.length-i)*1000:t};
+  if(/^Date\/time,Reading 1/i.test(h)){const arr=[];L.forEach((r,i)=>{const c=r.split(',');const a=+c[1],b=+c[2],hrs=+c[3];if([a,b,hrs].some(isNaN)||hrs<=0){bad++;return}const tot=b-a,ph=tot/hrs;arr.push({at:when(c[0],i),a,b,hrs,tot,ph,pd:ph*24})});n=mergeLog('gasrate-log',arr);return done(n,bad)}
+  if(/Start in,End in,Time,BBL/i.test(h)){if(into!=='sandx'&&into!=='gb')return msg('Pick which calculator this copied log is from (SandX or Gas buster), then tap Restore.');
+    const hasF=/^Folder,/i.test(h),LK=into==='gb'?'gasbuster-log':'sandx-log',FK=into==='gb'?'gasbuster-folders':'sandx-folders';const arr=[];
+    L.forEach((r,i)=>{const c=r.split(',');const o=hasF?1:0;const s=pin(c[o+1]),e=pin(c[o+2]),t=pt(c[o+3]),tot=+c[o+4],bpm=+c[o+5];if([s,e,t,tot,bpm].some(isNaN)){bad++;return}const x={at:when(c[o],i),s,e,t,tot,bpm};if(hasF&&c[0])x.f=c[0]==='General'?'g':folderId(FK,c[0]);arr.push(x)});
+    n=mergeLog(LK,arr);return done(n,bad)}
+  msg('That doesn’t look like a backup or a copied log.')}
+function done(n,bad){msg('Restored '+n+' entr'+(n===1?'y':'ies')+(bad?' ('+bad+' lines skipped)':'')+'. Reloading…');setTimeout(()=>location.reload(),900)}
+$('bkRestore').addEventListener('click',restore);
+lastB();
 }
 
 gcalc();route();
