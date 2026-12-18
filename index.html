@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <title>SandX calculators</title>
-<meta name="claude:search" content="Phone-friendly field calculators with a home screen to pick one. The SandX calculator reads a Cyclone tank's strap chart from a starting inch, an ending inch and the elapsed time and shows barrels gained and barrels per minute. The gas rate calculator takes accumulated volume from two meter readings and the hours between them and shows MCF per hour and MCF per day. A surface total calculator adds up total barrels from up to five wells and can log or text the total. The gas buster calculator reads the 500 BBL corrugated tank stick schedule the same way, from a starting inch, an ending inch and the elapsed time. Clean rounded cards in green with light and dark modes, timers, log tabs and the full strap chart.">
+<meta name="claude:search" content="Phone-friendly field calculators with a home screen to pick one. The SandX calculator reads a Cyclone tank's strap chart from a starting inch, an ending inch and the elapsed time and shows barrels gained and barrels per minute. The gas rate calculator takes accumulated volume from two meter readings and the hours between them and shows MCF per hour and MCF per day. A surface total calculator adds up barrels per tank for each well and across any number of wells and can log or text the total. The gas buster calculator reads the 500 BBL corrugated tank stick schedule the same way, from a starting inch, an ending inch and the elapsed time. Clean rounded cards in green with light and dark modes, timers, log tabs and the full strap chart.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f2f4f1,#0d110f);--sf:light-dark(#fff,#171c19);--sf2:light-dark(#eef2ec,#202722);--ink:light-dark(#151a16,#e9eee9);--mute:light-dark(#5f6b62,#97a39a);--line:light-dark(#dde3dc,#2a322c);--y:light-dark(#1b5e20,#5fbf6a);--on:light-dark(#fff,#08210c);--tint:light-dark(#e3f0e3,#16301a);--hi:var(--y);--g:var(--y);--red:light-dark(#c62828,#ef6b6b);--sh:light-dark(0 1px 1.6px rgba(0,0,0,.05),0 1px 1.6px rgba(0,0,0,.4))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -135,6 +135,21 @@ textarea:focus{outline:0;border-color:var(--y)}
 .well legend{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .wx{width:auto;height:28px;padding:0 10px;font-size:11px;background:var(--sf2);color:var(--mute);border-radius:9px}
 .wx.sure{background:var(--red);color:#fff}
+.tk{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:6.4px;align-items:end;margin-top:6.4px}
+.tk input[type=text]{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--sf2);color:var(--ink);font:500 14px system-ui,Roboto,sans-serif;padding:0 10px}
+.tk input[type=text]:focus{outline:0;border-color:var(--y);background:var(--sf)}
+.tk input[type=number]{height:40px;font-size:17.6px}
+.tk .tx{width:34px;height:40px;padding:0;font-size:18px;line-height:1;background:var(--sf2);color:var(--mute);border-radius:10px}
+.tk .tx.sure{background:var(--red);color:#fff}
+.th{font-size:10.4px;color:var(--mute);margin:10px 0 0;clear:both}
+.ta{height:34px;margin-top:8px;font-size:12px;background:transparent;color:var(--y);border:1.5px dashed color-mix(in srgb,var(--y) 45%,transparent)}
+.wt{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.wt b{font-size:19px;color:var(--y);font-variant-numeric:tabular-nums}
+.wn input[type=text]{width:100%;height:44.8px;border:1px solid var(--line);border-radius:11.2px;background:var(--sf2);color:var(--ink);font:600 15px system-ui,Roboto,sans-serif;padding:0 11px;clear:both}
+.wn input[type=text]:focus{outline:0;border-color:var(--y);background:var(--sf)}
+.wn{clear:both}
+.ent .wl .tl{padding-left:12px;font-size:11px;color:var(--mute)}
+.ent .wl .wb{font-weight:600}
 .wr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px;clear:both}
 .wr input[type=text]{width:100%;height:44.8px;border:1px solid var(--line);border-radius:11.2px;background:var(--sf2);color:var(--ink);font:600 15px system-ui,Roboto,sans-serif;padding:0 11px}
 .wr input[type=text]:focus{outline:0;border-color:var(--y);background:var(--sf)}
@@ -164,7 +179,7 @@ textarea:focus{outline:0;border-color:var(--y)}
 <button type="button" class="pick" id="pS"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 13h14M9 7h2M9 9.5h2"/></svg></div><div><b>SandX barrels per minute</b><span>Cyclone front compartment fill rate</span><em id="pSl"></em></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
 <button type="button" class="pick" id="pG"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/><circle cx="12" cy="16" r="1.4" fill="currentColor"/><path d="M4 20h16"/></svg></div><div><b>Gas rate</b><span>MCF/hr and MCF/D from two meter readings</span><em id="pGl"></em></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
 <button type="button" class="pick" id="pB"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="7" ry="2.5"/><path d="M5 5v14c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5"/><path d="M5 14c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></div><div><b>Gas buster barrels per minute</b><span>500 BBL corrugated tank fill rate</span><em id="pBl"></em></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
-<button type="button" class="pick" id="pT"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V10M10 20V6M14 20v-8M18 20V4"/></svg></div><div><b>Surface total</b><span>Add up barrels from up to 5 wells</span><em id="pTl"></em></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+<button type="button" class="pick" id="pT"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V10M10 20V6M14 20v-8M18 20V4"/></svg></div><div><b>Surface total</b><span>Add up tanks per well and all wells</span><em id="pTl"></em></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
 <p class="read" style="margin-top:12px">Get the <a href="FieldCalc.apk" style="color:var(--y)">Android app</a> or the <a href="Field-Calc-Watch.apk" style="color:var(--y)">Galaxy Watch app</a>.</p>
 <small>Each calculator keeps its own log. Colors and card size in Settings apply to all of them.</small>
 </div>
@@ -322,7 +337,7 @@ textarea:focus{outline:0;border-color:var(--y)}
   <div class="big" id="stot">0.00</div><div class="u">total barrels, all wells</div>
   <dl>
     <div><dt>Wells entered</dt><dd id="scnt">0</dd></div>
-    <div><dt>Average per well</dt><dd id="savg">0.00</dd></div>
+    <div><dt>Tanks entered</dt><dd id="savg">0</dd></div>
   </dl>
   <p id="serr" class="err"></p>
   <div class="sb2"><button id="stext" type="button" disabled>Text it</button><button id="scopy1" type="button" disabled>Copy</button></div>
@@ -330,7 +345,7 @@ textarea:focus{outline:0;border-color:var(--y)}
   <label class="dest">Save to <select id="sdest"></select></label>
 </section>
 <button id="sclr" type="button">Clear barrels</button>
-<small>Well names stay filled in for next time. Clear barrels empties only the numbers. Text it opens your messaging app with the wells and the total filled in.</small>
+<small>Well and tank names stay filled in for next time. Clear barrels empties only the numbers. Text it opens your messaging app with the wells and the total filled in.</small>
 </div>
 <div id="stlogV" hidden>
 <div class="set fb"><h2>Folder</h2><select id="sfsel" aria-label="Show folder"></select>
@@ -422,7 +437,7 @@ applyCu();
 const VIEWS=['homeV','calcV','logV','gasV','glogV','bcalcV','blogV','stV','stlogV','setV'];let bDraw=()=>{},stDraw=()=>{};
 function show1(id){for(const v of VIEWS)$(v).hidden=v!==id;scrollTo(0,0)}
 function tab(n){if(mode==='home')return;const V={calc:mode==='gas'?'gasV':mode==='gb'?'bcalcV':mode==='st'?'stV':'calcV',log:mode==='gas'?'glogV':mode==='gb'?'blogV':mode==='st'?'stlogV':'logV',set:'setV'};show1(V[n]);for(const [k,b] of [['calc','tc'],['log','tl'],['set','ts']])$(b).setAttribute('aria-selected',n===k);if(n==='log')mode==='gas'?gDraw():mode==='gb'?bDraw():mode==='st'?stDraw():drawLog();if(n==='set')drawSet()}
-const MODES={home:['SandX calculators','Pick a calculator'],sandx:['SandX barrels per minute','Cyclone front compartment'],gas:['Gas rate calculator','MCF per hour and per day from two readings'],gb:['Gas buster barrels per minute','500 BBL corrugated tank'],st:['Surface total calculator','Total barrels from up to 5 wells']};
+const MODES={home:['SandX calculators','Pick a calculator'],sandx:['SandX barrels per minute','Cyclone front compartment'],gas:['Gas rate calculator','MCF per hour and per day from two readings'],gb:['Gas buster barrels per minute','500 BBL corrugated tank'],st:['Surface total calculator','Barrels by tank, by well and in total']};
 function go(m){if(!MODES[m])m='home';mode=m;$('ttl').textContent=MODES[m][0];$('sub').textContent=MODES[m][1];$('home').hidden=$('nav').hidden=m==='home';if(m==='home'){show1('homeV');drawLog();gDraw();bDraw();stDraw();return}tab('calc');m==='gas'?gDraw():m==='gb'?bDraw():m==='st'?stDraw():drawLog()}
 const route=()=>go(location.hash.slice(1)||'home');
 const nav=m=>{if(location.hash.slice(1)===m)route();else location.hash=m};
@@ -556,28 +571,36 @@ bcalc();drawLog();
 }
 
 {
-const SK='surface-draft',LK='surface-log',FK='surface-folders',MAXW=5;
-let dr={w:[{n:'',b:''}]};try{const d=JSON.parse(localStorage.getItem(SK)||'null');if(d&&d.w&&d.w.length)dr={w:d.w.slice(0,MAXW)}}catch(e){}
+const SK='surface-draft',LK='surface-log',FK='surface-folders';
+let dr={w:[{n:'',t:[{n:'',b:''}]}]};
+const fixW=w=>{w=w||{};if(!Array.isArray(w.t))w.t=[{n:'',b:w.b!=null?String(w.b):''}];if(!w.t.length)w.t.push({n:'',b:''});return {n:w.n||'',t:w.t.map(t=>({n:t.n||'',b:t.b!=null?String(t.b):''}))}};
+try{const d=JSON.parse(localStorage.getItem(SK)||'null');if(d&&d.w&&d.w.length)dr={w:d.w.map(fixW)}}catch(e){}
 const keepD=()=>{try{localStorage.setItem(SK,JSON.stringify(dr))}catch(e){}};
 const nm=(w,i)=>String(w.n||'').trim()||'Well '+(i+1);
+const tnm=(t,j)=>String(t.n||'').trim()||'Tank '+(j+1);
 const f2=x=>x.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 let cur=null;
 function wells(){
-  $('swells').innerHTML=dr.w.map((w,i)=>`<fieldset class="well"><legend><span>Well ${i+1}</span>${dr.w.length>1?`<button type="button" class="wx" data-rm="${i}">Remove</button>`:''}</legend><div class="wr"><div><label for="sn${i}">Well name</label><input type="text" id="sn${i}" data-i="${i}" data-k="n" maxlength="30" placeholder="Well ${i+1}" value="${esc(w.n||'')}"></div><div><label for="sb${i}">Total barrels</label><input type="number" id="sb${i}" data-i="${i}" data-k="b" inputmode="decimal" min="0" step="any" placeholder="0" value="${esc(w.b||'')}"></div></div></fieldset>`).join('');
-  $('sadd').hidden=dr.w.length>=MAXW;$('sadd').textContent=`+ Add a well (${dr.w.length} of ${MAXW})`;scalc()}
+  $('swells').innerHTML=dr.w.map((w,i)=>`<fieldset class="well"><legend><span>Well ${i+1}</span>${dr.w.length>1?`<button type="button" class="wx" data-rm="${i}">Remove well</button>`:''}</legend><div class="wn"><label for="sn${i}">Well name</label><input type="text" id="sn${i}" data-i="${i}" data-k="n" maxlength="30" placeholder="Well ${i+1}" value="${esc(w.n)}"></div><p class="th">Tanks</p>${w.t.map((t,j)=>`<div class="tk"><div><label for="st${i}_${j}">Tank name</label><input type="text" id="st${i}_${j}" data-i="${i}" data-j="${j}" data-k="n" maxlength="30" placeholder="Tank ${j+1}" value="${esc(t.n)}"></div><div><label for="sb${i}_${j}">Barrels</label><input type="number" id="sb${i}_${j}" data-i="${i}" data-j="${j}" data-k="b" inputmode="decimal" min="0" step="any" placeholder="0" value="${esc(t.b)}"></div><button type="button" class="tx" data-ti="${i}" data-tj="${j}" aria-label="Remove tank ${j+1}"${w.t.length>1?'':' disabled'}>×</button></div>`).join('')}<button type="button" class="ta" data-add="${i}">+ Add tank</button><div class="wt"><span>Well total</span><span><b id="swt${i}">0.00</b> bbl</span></div></fieldset>`).join('');
+  $('sadd').textContent=`+ Add a well (${dr.w.length} so far)`;scalc()}
 function scalc(){
-  let tot=0,n=0,err='';const rows=[];
-  dr.w.forEach((w,i)=>{const r=String(w.b||'').trim();if(r==='')return;const v=parseFloat(r);if(isNaN(v)||v<0){err='Barrels can’t be negative.';return}tot+=v;n++;rows.push({n:nm(w,i),b:v})});
-  $('stot').textContent=f2(tot);$('scnt').textContent=n+' of '+dr.w.length;$('savg').textContent=n?f2(tot/n):'0.00';$('serr').textContent=err;
-  cur=!err&&n?{w:rows,tot}:null;$('slogb').disabled=$('stext').disabled=$('scopy1').disabled=!cur}
-const msgOf=x=>['Surface total, '+stamp(x.at),...x.w.map(w=>w.n+': '+f2(w.b)+' bbl'),'Total: '+f2(x.tot)+' bbl'].join('\n');
+  let tot=0,nw=0,nt=0,err='';const rows=[];
+  dr.w.forEach((w,i)=>{let wt=0,has=false;const ts=[];w.t.forEach((t,j)=>{const r=String(t.b||'').trim();if(r==='')return;const v=parseFloat(r);if(isNaN(v)||v<0){err='Barrels can’t be negative.';return}wt+=v;has=true;nt++;ts.push({n:tnm(t,j),b:v})});
+    const el=$('swt'+i);if(el)el.textContent=f2(wt);if(has){tot+=wt;nw++;rows.push({n:nm(w,i),b:wt,t:ts})}});
+  $('stot').textContent=f2(tot);$('scnt').textContent=nw+' of '+dr.w.length;$('savg').textContent=String(nt);$('serr').textContent=err;
+  cur=!err&&nw?{w:rows,tot}:null;$('slogb').disabled=$('stext').disabled=$('scopy1').disabled=!cur}
+const msgOf=x=>['Surface total, '+stamp(x.at),...x.w.flatMap(w=>[w.n+': '+f2(w.b)+' bbl',...(w.t&&w.t.length>1||w.t&&w.t[0]&&!/^Tank 1$/.test(w.t[0].n)?w.t.map(t=>'  '+t.n+': '+f2(t.b)):[])]),'Total: '+f2(x.tot)+' bbl'].join('\n');
 function sendText(t){if(window.AndroidApp&&AndroidApp.text){AndroidApp.text(t);return}const u='sms:?&body='+encodeURIComponent(t);const w=window.open(u,'_blank');if(!w)location.href=u}
 const flash=(id,t,back)=>{$(id).textContent=t;setTimeout(()=>$(id).textContent=back,1500)};
 async function copyT(t,id,back){try{if(window.AndroidApp)AndroidApp.copy(t);else await navigator.clipboard.writeText(t);flash(id,'Copied ✓',back)}catch(e){flash(id,'Copy failed',back)}}
-$('swells').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;dr.w[+i][e.target.dataset.k]=e.target.value;keepD();scalc()});
-$('swells').addEventListener('click',e=>{const b=e.target.closest('button[data-rm]');if(!b)return;const i=+b.dataset.rm,w=dr.w[i];if((String(w.b||'').trim()||String(w.n||'').trim())&&!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='Remove'}},3000);return}dr.w.splice(i,1);keepD();wells()});
-$('sadd').addEventListener('click',()=>{if(dr.w.length>=MAXW)return;dr.w.push({n:'',b:''});keepD();wells();$('sn'+(dr.w.length-1)).focus()});
-$('sclr').addEventListener('click',()=>{dr.w.forEach(w=>w.b='');keepD();wells()});
+$('swells').addEventListener('input',e=>{const d=e.target.dataset;if(d.i==null)return;const w=dr.w[+d.i];if(d.j!=null)w.t[+d.j][d.k]=e.target.value;else w[d.k]=e.target.value;keepD();scalc()});
+const sure=(b,txt,back)=>{if(b.classList.contains('sure'))return true;b.classList.add('sure');b.textContent=txt;setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent=back}},3000);return false};
+$('swells').addEventListener('click',e=>{
+  const a=e.target.closest('button[data-add]');if(a){const i=+a.dataset.add;dr.w[i].t.push({n:'',b:''});keepD();wells();$('sb'+i+'_'+(dr.w[i].t.length-1)).focus();return}
+  const x=e.target.closest('button[data-ti]');if(x){const i=+x.dataset.ti,j=+x.dataset.tj,t=dr.w[i].t[j];if(dr.w[i].t.length<2)return;if((String(t.b).trim()||String(t.n).trim())&&!sure(x,'?','×'))return;dr.w[i].t.splice(j,1);keepD();wells();return}
+  const b=e.target.closest('button[data-rm]');if(!b)return;const i=+b.dataset.rm,w=dr.w[i];if((String(w.n).trim()||w.t.some(t=>String(t.b).trim()||String(t.n).trim()))&&!sure(b,'Tap again','Remove well'))return;dr.w.splice(i,1);keepD();wells()});
+$('sadd').addEventListener('click',()=>{dr.w.push({n:'',t:[{n:'',b:''}]});keepD();wells();$('sn'+(dr.w.length-1)).focus()});
+$('sclr').addEventListener('click',()=>{dr.w.forEach(w=>w.t.forEach(t=>t.b=''));keepD();wells()});
 $('stext').addEventListener('click',()=>{if(cur)sendText(msgOf({at:Date.now(),...cur}))});
 $('scopy1').addEventListener('click',()=>{if(cur)copyT(msgOf({at:Date.now(),...cur}),'scopy1','Copy')});
 let log=[];try{log=JSON.parse(localStorage.getItem(LK)||'[]')}catch(e){}
@@ -594,7 +617,7 @@ function drawLog(){
   $('sfsel').innerHTML=opts(view,1);$('sdest').innerHTML=opts(dest,0);
   $('sfren').disabled=view==='all';$('sfdel').disabled=view==='all'||view==='g';
   const L=shown();
-  $('sents').innerHTML=L.length?L.slice().reverse().map(x=>`<div class="ent"><h3>${esc(stamp(x.at))}${view==='all'?`<em>${esc(fname(fid(x)))}</em>`:''}</h3><div class="wl">${x.w.map(w=>`<span>${esc(w.n)}</span><span>${f2(w.b)} bbl</span>`).join('')}</div><div class="st"><span>Total</span><span><b>${f2(x.tot)}</b> bbl</span></div><div class="mv3"><select data-mv="${x.at}" aria-label="Move to folder">${opts(fid(x),0)}</select><button type="button" data-tx="${x.at}">Text</button><button type="button" data-at="${x.at}">Delete</button></div></div>`).join(''):'<p class="read">No totals logged yet. Fill in the Calculator tab and tap Log total.</p>';
+  $('sents').innerHTML=L.length?L.slice().reverse().map(x=>`<div class="ent"><h3>${esc(stamp(x.at))}${view==='all'?`<em>${esc(fname(fid(x)))}</em>`:''}</h3><div class="wl">${x.w.map(w=>`<span class="wb">${esc(w.n)}</span><span class="wb">${f2(w.b)} bbl</span>`+(w.t&&w.t.length?w.t.map(t=>`<span class="tl">${esc(t.n)}</span><span class="tl">${f2(t.b)}</span>`).join(''):'')).join('')}</div><div class="st"><span>Total</span><span><b>${f2(x.tot)}</b> bbl</span></div><div class="mv3"><select data-mv="${x.at}" aria-label="Move to folder">${opts(fid(x),0)}</select><button type="button" data-tx="${x.at}">Text</button><button type="button" data-at="${x.at}">Delete</button></div></div>`).join(''):'<p class="read">No totals logged yet. Fill in the Calculator tab and tap Log total.</p>';
 }
 stDraw=drawLog;
 const fmsg=t=>{$('sfmsg').textContent=t;setTimeout(()=>$('sfmsg').textContent='',2500)};
@@ -606,7 +629,7 @@ $('sfdel').addEventListener('click',()=>{const b=$('sfdel');if(view==='all'||vie
 $('sents').addEventListener('change',e=>{const at=e.target.dataset.mv;if(!at)return;const x=log.find(x=>String(x.at)===at);if(x){x.f=e.target.value;saveLog();drawLog()}});
 $('sents').addEventListener('click',e=>{const t=e.target.closest('button[data-tx]');if(t){const x=log.find(x=>String(x.at)===t.dataset.tx);if(x)sendText(msgOf(x));return}const b=e.target.closest('button[data-at]');if(!b)return;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again';return}log=log.filter(x=>String(x.at)!==b.dataset.at);saveLog();drawLog()});
 $('swipe').addEventListener('click',()=>{const b=$('swipe');if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to delete shown';return}const S=new Set(shown());log=log.filter(x=>!S.has(x));saveLog();b.classList.remove('sure');b.textContent='Delete shown';drawLog()});
-$('scopy').addEventListener('click',()=>{const c=s=>String(s).replace(/[,;\n]/g,' ');const txt=['Folder,Date/time,Total BBL,Wells',...shown().map(x=>[c(fname(fid(x))),stamp(x.at).replace(/,/g,''),x.tot.toFixed(2),x.w.map(w=>c(w.n)+' '+w.b.toFixed(2)).join('; ')].join(','))].join('\n');copyT(txt,'scopy','Copy log')});
+$('scopy').addEventListener('click',()=>{const c=s=>String(s).replace(/[,;\n]/g,' ');const txt=['Folder,Date/time,Total BBL,Wells',...shown().map(x=>[c(fname(fid(x))),stamp(x.at).replace(/,/g,''),x.tot.toFixed(2),x.w.map(w=>c(w.n)+' '+w.b.toFixed(2)+(w.t&&w.t.length?' ('+w.t.map(t=>c(t.n)+' '+t.b.toFixed(2)).join(' / ')+')':'')).join('; ')].join(','))].join('\n');copyT(txt,'scopy','Copy log')});
 $('slogb').addEventListener('click',()=>{if(!cur)return;log.push({at:Date.now(),f:dest,...cur});saveLog();drawLog();flash('slogb','Logged ✓','Log total')});
 wells();drawLog();
 }

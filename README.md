@@ -1,6 +1,6 @@
 # Field calculators
 
-Home screen with four calculators: SandX barrels per minute, gas rate (MCF/hr, MCF/D), gas buster barrels per minute and surface total (barrels from up to 5 wells, log and text it).
+Home screen with four calculators: SandX barrels per minute, gas rate (MCF/hr, MCF/D), gas buster barrels per minute and surface total (barrels per tank, per well and overall for any number of wells; log and text it).
 
 ## SandX strap chart calculator
 
