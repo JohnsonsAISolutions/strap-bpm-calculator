@@ -13,6 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <title>SandX calculators</title>
 <meta name="claude:search" content="Phone-friendly field calculators with a home screen to pick one. The SandX calculator reads a Cyclone tank's strap chart from a starting inch, an ending inch and the elapsed time and shows barrels gained and barrels per minute. The gas rate calculator takes accumulated volume from two meter readings and the hours between them and shows MCF per hour and MCF per day. A surface total calculator adds up barrels per tank for each well and across any number of wells and can log or text the total. The gas buster calculator reads the 500 BBL corrugated tank stick schedule the same way, from a starting inch, an ending inch and the elapsed time. Clean rounded cards in green with light and dark modes, timers, log tabs and the full strap chart.">
+<script>try{document.documentElement.dataset.pal=localStorage.getItem("fieldcalc-palette")||"midnight"}catch(e){document.documentElement.dataset.pal="midnight"}</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f2f4f1,#0d110f);--sf:light-dark(#fff,#171c19);--sf2:light-dark(#eef2ec,#202722);--ink:light-dark(#151a16,#e9eee9);--mute:light-dark(#5f6b62,#97a39a);--line:light-dark(#dde3dc,#2a322c);--y:light-dark(#1b5e20,#5fbf6a);--on:light-dark(#fff,#08210c);--tint:light-dark(#e3f0e3,#16301a);--hi:var(--y);--g:var(--y);--red:light-dark(#c62828,#ef6b6b);--sh:light-dark(0 1px 1.6px rgba(0,0,0,.05),0 1px 1.6px rgba(0,0,0,.4))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -167,6 +168,56 @@ textarea:focus{outline:0;border-color:var(--y)}
 .ent .mv3 select{height:36px;font-size:13px;background-color:var(--sf2)}
 .ent .mv3 button{margin:0;height:36px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* premium layer */
+:root{--r:22px;--sh2:light-dark(0 1px 2px rgba(15,25,40,.04),0 8px 24px -12px rgba(15,25,40,.14));--glow:color-mix(in srgb,var(--y) 14%,transparent)}
+:root[data-theme=dark]{--sh2:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px -14px rgba(0,0,0,.7)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sh2:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px -14px rgba(0,0,0,.7)}}
+body{letter-spacing:-.003em;background:radial-gradient(900px 520px at 85% -160px,var(--glow),transparent 70%),radial-gradient(700px 420px at -10% 110%,color-mix(in srgb,var(--y) 8%,transparent),transparent 70%),var(--bg);background-attachment:fixed;min-height:100vh}
+header{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);padding-bottom:10px}
+h1{font-weight:750;letter-spacing:-.025em;font-size:18.4px}
+header p{letter-spacing:.01em}
+#home,#thm{border:1px solid color-mix(in srgb,var(--line) 70%,transparent);background:color-mix(in srgb,var(--sf) 85%,transparent);box-shadow:var(--sh2)}
+nav{background:color-mix(in srgb,var(--sf2) 75%,transparent);border:1px solid color-mix(in srgb,var(--line) 60%,transparent);padding:4px;gap:4px}
+nav button{height:34px;font-weight:600;letter-spacing:.01em}
+nav button[aria-selected=true]{background:var(--y);color:var(--on);box-shadow:0 6px 16px -6px color-mix(in srgb,var(--y) 70%,transparent)}
+fieldset,.set,details,.ent{border-radius:var(--r);border:1px solid color-mix(in srgb,var(--line) 65%,transparent);background:linear-gradient(180deg,var(--sf),color-mix(in srgb,var(--sf) 94%,var(--bg)));box-shadow:var(--sh2)}
+fieldset{padding:14px 15px 15px;margin-bottom:12px}
+legend{text-transform:uppercase;letter-spacing:.09em;font-size:9.6px;font-weight:700;color:var(--mute);margin-bottom:10px}
+label{letter-spacing:.01em}
+input[type=number],select,.wr input[type=text],.wn input[type=text],.tk input[type=text],.fa input,textarea{border-radius:15px;border:1px solid color-mix(in srgb,var(--line) 50%,transparent);background-color:var(--sf2);box-shadow:inset 0 1px 2px rgba(0,0,0,.04)}
+input[type=number]{font-weight:650;letter-spacing:-.01em}
+input[type=number]:focus,select:focus,.wr input:focus,.wn input:focus,.tk input:focus,.fa input:focus{border-color:var(--y);box-shadow:0 0 0 4px color-mix(in srgb,var(--y) 18%,transparent)}
+button{border-radius:999px;font-weight:650;letter-spacing:.01em;background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0));box-shadow:0 8px 20px -10px color-mix(in srgb,var(--y) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.18)}
+button:disabled{box-shadow:none}
+button.alt,#clr,#save,#apk,#bclr,#sclr,.ent button,.lt button.alt{box-shadow:none;border:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.res{border-radius:28px;padding:20px 18px 16px;background:radial-gradient(130% 120% at 0% 0%,color-mix(in srgb,var(--y) 20%,var(--sf)),var(--sf) 62%);border:1px solid color-mix(in srgb,var(--y) 28%,transparent);box-shadow:0 24px 48px -28px color-mix(in srgb,var(--y) 70%,transparent),var(--sh2)}
+.res .big{font-size:54px;font-weight:780;letter-spacing:-.035em;background:linear-gradient(135deg,var(--y),color-mix(in srgb,var(--y) 55%,var(--ink)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.res .u{text-transform:uppercase;letter-spacing:.09em;font-size:9.6px;font-weight:700}
+.res dl{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.res dt{text-transform:uppercase;letter-spacing:.07em;font-size:9px;font-weight:700}
+.res dd{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.dest select{border-radius:999px}
+.pick{border-radius:26px;border:1px solid color-mix(in srgb,var(--line) 60%,transparent);background:linear-gradient(160deg,var(--sf),color-mix(in srgb,var(--sf) 92%,var(--bg)));box-shadow:var(--sh2);min-height:92px;padding:16px;background-image:linear-gradient(160deg,var(--sf),color-mix(in srgb,var(--sf) 92%,var(--bg)))}
+.pick .ic{width:52px;height:52px;border-radius:18px;background:linear-gradient(140deg,var(--y),color-mix(in srgb,var(--y) 60%,var(--ink)));color:var(--on);box-shadow:0 10px 20px -10px var(--y)}
+.pick b{font-weight:700;letter-spacing:-.015em}
+.pick>svg{opacity:.6}
+.hl{text-transform:uppercase;letter-spacing:.1em;font-size:10px;font-weight:700;margin:10px 4px 12px}
+.tmr{background:color-mix(in srgb,var(--sf) 82%,transparent)!important;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 14px 30px -16px rgba(0,0,0,.45)}
+.tg #clock,.tg #gclock,.tg #bclock{font-weight:700;letter-spacing:-.03em}
+.well{padding:14px 15px}
+.wt b{font-weight:750}
+.ta,#sadd{border-radius:999px;box-shadow:none;background-image:none}
+.wx,.tx,.cr button{box-shadow:none;background-image:none}
+.tx{border-radius:12px!important}
+.ent h3{letter-spacing:.01em}
+small{line-height:1.55}
+nav button:not([aria-selected=true]){box-shadow:none;background-image:none}
+:root[data-pal=midnight]{--bg:light-dark(#f3f6fb,#0a1322);--sf:light-dark(#ffffff,#111d33);--sf2:light-dark(#edf1f8,#17274a);--ink:light-dark(#0d1a2e,#eaf0fa);--mute:light-dark(#5b6b84,#8fa0bd);--line:light-dark(#dde4ef,#22355a);--y:light-dark(#13294b,#7ed957);--on:light-dark(#ffffff,#0a1322);--tint:light-dark(#e6eefb,#16304a);}:root[data-pal=forest]{--bg:light-dark(#f5f6f1,#0b130f);--sf:light-dark(#ffffff,#121f18);--sf2:light-dark(#eef1ea,#1a2b22);--ink:light-dark(#14201a,#edf3ee);--mute:light-dark(#5f6f64,#93a99b);--line:light-dark(#e0e6dc,#24392d);--y:light-dark(#1e5b3a,#d9b44a);--on:light-dark(#ffffff,#1a1405);--tint:light-dark(#e6f0e8,#1d2e22);}:root[data-pal=graphite]{--bg:light-dark(#f5f5f3,#0f0f10);--sf:light-dark(#ffffff,#19191b);--sf2:light-dark(#efefec,#232326);--ink:light-dark(#1a1a1a,#f3f3f1);--mute:light-dark(#6b6b6b,#a2a2a8);--line:light-dark(#e4e4e0,#2e2e33);--y:light-dark(#d9720b,#ffa22b);--on:light-dark(#ffffff,#1c1003);--tint:light-dark(#fbf0e3,#2a1f12);}:root[data-pal=arctic]{--bg:light-dark(#f1f6f9,#0a151b);--sf:light-dark(#ffffff,#11202a);--sf2:light-dark(#e9f1f6,#192c37);--ink:light-dark(#0e2230,#e8f3f7);--mute:light-dark(#5d7483,#8fa9b6);--line:light-dark(#d8e5ed,#223845);--y:light-dark(#0e8a8c,#3cc8ca);--on:light-dark(#ffffff,#052224);--tint:light-dark(#e3f4f4,#12313a);}:root[data-pal=steel]{--bg:light-dark(#f2f5f9,#0b0f16);--sf:light-dark(#ffffff,#131a25);--sf2:light-dark(#ebf0f6,#1b2432);--ink:light-dark(#111827,#eef2f8);--mute:light-dark(#5b6676,#94a0b3);--line:light-dark(#dce3ec,#263142);--y:light-dark(#2563eb,#4f9dff);--on:light-dark(#ffffff,#03101f);--tint:light-dark(#e6efff,#13233d);}:root[data-pal=crimson]{--bg:light-dark(#f7f4f4,#0e0b0c);--sf:light-dark(#ffffff,#1a1416);--sf2:light-dark(#f2eded,#251c1f);--ink:light-dark(#1c1416,#f5eff0);--mute:light-dark(#6e6265,#a8999d);--line:light-dark(#e7dfe0,#33272a);--y:light-dark(#b4232f,#ff4d5a);--on:light-dark(#ffffff,#1f0508);--tint:light-dark(#fbe9ea,#2c1418);}:root[data-pal=desert]{--bg:light-dark(#f7f2ea,#14100c);--sf:light-dark(#fffdf9,#1e1914);--sf2:light-dark(#f1e9dd,#2a221b);--ink:light-dark(#2a1f15,#f5ede3);--mute:light-dark(#7a6a58,#ad9d8a);--line:light-dark(#e8dccb,#3a2f25);--y:light-dark(#b4561c,#e9894a);--on:light-dark(#ffffff,#200d02);--tint:light-dark(#f8e6d6,#33231a);}.pals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px 0 12px}
+.pal{height:auto;min-height:52px;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:var(--sf2);color:var(--ink);text-align:left;box-shadow:none;background-image:none;border:1.5px solid transparent;font-size:12.8px;font-weight:600}
+.pal[aria-pressed=true]{border-color:var(--y);box-shadow:0 0 0 3px color-mix(in srgb,var(--y) 20%,transparent)}
+.pal .sw{width:36px;height:36px;border-radius:12px;flex:none;position:relative;box-shadow:inset 0 0 0 1px rgba(128,128,128,.25)}
+.pal .sw i{position:absolute;right:6px;bottom:6px;width:15px;height:15px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.pal em{display:block;font-style:normal;font-size:10.4px;color:var(--mute);font-weight:500}
 </style>
 <script>{const k='sandx-theme';let m='auto';try{m=localStorage.getItem(k)||'auto'}catch(e){}const I={auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',dark:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};const ap=()=>{const r=document.documentElement;if(m==='auto')r.removeAttribute('data-theme');else r.dataset.theme=m;const b=document.getElementById('thm');if(b){b.querySelector('svg').innerHTML=I[m];b.setAttribute('aria-label','Theme: '+m)}};ap();addEventListener('DOMContentLoaded',()=>{ap();document.getElementById('thm').addEventListener('click',()=>{m={auto:'light',light:'dark',dark:'auto'}[m];try{localStorage.setItem(k,m)}catch(e){}ap()})})}</script>
 </head>
@@ -357,7 +408,8 @@ textarea:focus{outline:0;border-color:var(--y)}
 <small>Logs are saved on this phone, in this browser.</small>
 </div>
 <div id="setV" hidden>
-<div class="set"><h2>Colors</h2><div id="cols"></div></div>
+<div class="set"><h2>Theme</h2><div id="pals" class="pals"></div></div>
+<div class="set"><h2>Custom colors</h2><div id="cols"></div></div>
 <div class="set"><h2>Card size</h2><input type="range" id="zr" min="70" max="140" step="5" value="100" aria-label="Card size"><div class="zl"><span>Smaller</span><b id="zv">100%</b><span>Bigger</span></div></div>
 <div class="set bk"><h2>Updates</h2>
 <p class="read" id="upCur" style="margin-top:0"></p>
@@ -375,7 +427,7 @@ textarea:focus{outline:0;border-color:var(--y)}
 <p class="read" id="bkMsg"></p>
 <small style="margin-top:0">Restoring adds to what's already here; nothing is deleted. Entries already on the phone are skipped.</small></div>
 <button id="resetAll" type="button" class="alt">Reset all to default</button>
-<small>Settings are saved on this phone. Colors apply in both light and dark mode.</small>
+<small>Settings are saved on this phone. Themes and custom colors apply in both light and dark mode. Custom colors sit on top of the theme.</small>
 </div>
 </main>
 <script>
@@ -641,7 +693,7 @@ $('slogb').addEventListener('click',()=>{if(!cur)return;log.push({at:Date.now(),
 wells();drawLog();
 }
 {
-const WEBV=11,SITE='https://johnsonsaisolutions.github.io/strap-bpm-calculator/';
+const WEBV=12,SITE='https://johnsonsaisolutions.github.io/strap-bpm-calculator/';
 const A=window.AndroidApp&&AndroidApp.version?AndroidApp:null;
 let me=null;try{if(A)me=JSON.parse(A.version())}catch(e){}
 const isSite=/github\.io$/.test(location.hostname),isArt=!!window.claude&&!isSite&&!A;
@@ -670,13 +722,26 @@ $('upChk').addEventListener('click',async()=>{
   $('upChk').disabled=false;
 });
 }
+{
+const PK='fieldcalc-palette',PALS=[['midnight','Midnight','#0a1322','#7ed957'],['forest','Forest & Gold','#0b130f','#d9b44a'],['graphite','Graphite & Amber','#0f0f10','#ffa22b'],['arctic','Arctic','#f1f6f9','#0e8a8c'],['steel','Steel Blue','#0b0f16','#4f9dff'],['crimson','Crimson Rig','#0e0b0c','#ff4d5a'],['desert','Desert Copper','#f7f2ea','#b4561c']];
+const R=document.documentElement;
+function bar(){const t=document.createElement('i');t.style.color='var(--bg)';document.body.appendChild(t);const m=(getComputedStyle(t).color.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number);t.remove();const hex='#'+m.map(x=>Math.round(x).toString(16).padStart(2,'0')).join('');const light=(m[0]*299+m[1]*587+m[2]*114)/1000>140;let mt=document.querySelector('meta[name=theme-color]');if(!mt){mt=document.createElement('meta');mt.name='theme-color';document.head.appendChild(mt)}mt.content=hex;try{if(window.AndroidApp&&AndroidApp.statusBar)AndroidApp.statusBar(hex,light)}catch(e){}}
+function drawPals(){const c=R.dataset.pal||'midnight';$('pals').innerHTML=PALS.map(([k,n,b,a])=>`<button type="button" class="pal" data-p="${k}" aria-pressed="${k===c}"><span class="sw" style="background:${b}"><i style="background:${a}"></i></span><span>${n}${k==='midnight'?'<em>Default</em>':''}</span></button>`).join('')}
+function setPal(k){R.dataset.pal=k;try{localStorage.setItem(PK,k)}catch(e){}drawPals();drawSet();bar()}
+$('pals').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)setPal(b.dataset.p)});
+$('resetAll').addEventListener('click',()=>setPal('midnight'));
+$('thm').addEventListener('click',()=>setTimeout(bar,30));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>setTimeout(bar,30));
+$('ts').addEventListener('click',drawPals);
+drawPals();bar();
+}
 {const hh=()=>{const z=(cu.z||100)/100;document.documentElement.style.setProperty('--hh',(document.querySelector('header').offsetHeight/z)+'px')};addEventListener('resize',hh);addEventListener('hashchange',()=>setTimeout(hh,0));new ResizeObserver(hh).observe(document.querySelector('header'));$('zr').addEventListener('input',hh);hh();}
 {
-const BK=['sandx-log','sandx-folders','gasrate-log','gasbuster-log','gasbuster-folders','surface-log','surface-folders','surface-draft','sandx-custom','sandx-theme'];
+const BK=['sandx-log','sandx-folders','gasrate-log','gasbuster-log','gasbuster-folders','surface-log','surface-folders','surface-draft','sandx-custom','sandx-theme','fieldcalc-palette'];
 const LB='fieldcalc-lastbackup';
 const msg=t=>{$('bkMsg').textContent=t};
 const lastB=()=>{let t=null;try{t=+localStorage.getItem(LB)}catch(e){}$('bkLast').textContent=t?'Last backup: '+stamp(t)+'. Saves the logs, folders and settings of all four calculators.':'No backup yet. A backup saves the logs, folders and settings of all four calculators in one file.'};
-const make=()=>{const data={};for(const k of BK){try{const v=localStorage.getItem(k);if(v!==null)data[k]=k==='sandx-theme'?v:JSON.parse(v)}catch(e){}}return JSON.stringify({app:'field-calc',v:1,at:Date.now(),data})};
+const make=()=>{const data={};for(const k of BK){try{const v=localStorage.getItem(k);if(v!==null)data[k]=(k==='sandx-theme'||k==='fieldcalc-palette')?v:JSON.parse(v)}catch(e){}}return JSON.stringify({app:'field-calc',v:1,at:Date.now(),data})};
 const fnm=()=>{const d=new Date();return 'field-calc-backup-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json'};
 const mark=()=>{try{localStorage.setItem(LB,Date.now())}catch(e){}lastB()};
 async function saveFile(name,text){
