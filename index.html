@@ -359,6 +359,13 @@ textarea:focus{outline:0;border-color:var(--y)}
 <div id="setV" hidden>
 <div class="set"><h2>Colors</h2><div id="cols"></div></div>
 <div class="set"><h2>Card size</h2><input type="range" id="zr" min="70" max="140" step="5" value="100" aria-label="Card size"><div class="zl"><span>Smaller</span><b id="zv">100%</b><span>Bigger</span></div></div>
+<div class="set bk"><h2>Updates</h2>
+<p class="read" id="upCur" style="margin-top:0"></p>
+<button id="upChk" type="button">Check for updates</button>
+<p class="read" id="upMsg" aria-live="polite"></p>
+<button id="upGo" type="button" hidden>Download update</button>
+<p class="read" id="upW"></p>
+</div>
 <div class="set bk"><h2>Backup &amp; restore</h2>
 <p class="read" id="bkLast">Saves the logs, folders and settings of all four calculators in one file.</p>
 <div class="lt" style="margin:0"><button id="bkSave" type="button">Save backup file</button><button id="bkCopy" type="button" class="alt">Copy backup</button></div>
@@ -632,6 +639,36 @@ $('swipe').addEventListener('click',()=>{const b=$('swipe');if(!b.classList.cont
 $('scopy').addEventListener('click',()=>{const c=s=>String(s).replace(/[,;\n]/g,' ');const txt=['Folder,Date/time,Total BBL,Wells',...shown().map(x=>[c(fname(fid(x))),stamp(x.at).replace(/,/g,''),x.tot.toFixed(2),x.w.map(w=>c(w.n)+' '+w.b.toFixed(2)+(w.t&&w.t.length?' ('+w.t.map(t=>c(t.n)+' '+t.b.toFixed(2)).join(' / ')+')':'')).join('; ')].join(','))].join('\n');copyT(txt,'scopy','Copy log')});
 $('slogb').addEventListener('click',()=>{if(!cur)return;log.push({at:Date.now(),f:dest,...cur});saveLog();drawLog();flash('slogb','Logged ✓','Log total')});
 wells();drawLog();
+}
+{
+const WEBV=11,SITE='https://johnsonsaisolutions.github.io/strap-bpm-calculator/';
+const A=window.AndroidApp&&AndroidApp.version?AndroidApp:null;
+let me=null;try{if(A)me=JSON.parse(A.version())}catch(e){}
+const isSite=/github\.io$/.test(location.hostname),isArt=!!window.claude&&!isSite&&!A;
+$('upCur').textContent=me?'This phone has Field Calc app v'+me.name+'.':isArt?'This online page always has the newest version.':isSite?'Web app version '+WEBV+'.':'Offline copy, web version '+WEBV+'.';
+const m=t=>{$('upMsg').textContent=t};
+let act=null;
+const openU=u=>{if(A&&A.open)A.open(u);else{const w=window.open(u,'_blank');if(!w)location.href=u}};
+async function webUpdate(){m('Updating…');try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.update();const w=r.installing||r.waiting;if(w&&w.state!=='activated')await new Promise(res=>{w.addEventListener('statechange',()=>{if(w.state==='activated')res()});setTimeout(res,8000)})}}catch(e){}location.reload()}
+$('upGo').addEventListener('click',()=>{if(act)act()});
+$('upChk').addEventListener('click',async()=>{
+  $('upGo').hidden=true;act=null;$('upW').textContent='';m('Checking…');$('upChk').disabled=true;
+  try{
+    if(isSite){try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.update()}catch(e){}}
+    const r=await fetch(SITE+'version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const v=await r.json();
+    if(v.watch)$('upW').innerHTML='Galaxy Watch app: newest is v'+esc(v.watch.version)+'. <a href="#" id="upWl">Download it</a> and install it with Wear Installer.';
+    const wl=$('upWl');if(wl)wl.addEventListener('click',e=>{e.preventDefault();openU(v.watch.url||SITE+'Field-Calc-Watch.apk')});
+    if(me){
+      if(v.phone&&v.phone.code>me.code){m('Version '+v.phone.version+' is available. You have '+me.name+'. Download it, then tap the file to install it over this one. Your logs stay.');$('upGo').textContent='Download v'+v.phone.version;$('upGo').hidden=false;act=()=>openU(v.phone.url||SITE+'FieldCalc.apk')}
+      else m('You’re up to date (v'+me.name+').');
+    }else if(isArt){m('You’re on the newest version.')}
+    else if(v.web>WEBV){
+      if(isSite&&navigator.serviceWorker?.controller){m('A newer version is ready.');$('upGo').textContent='Update now';$('upGo').hidden=false;act=webUpdate}
+      else{m('A newer version is out. Open the site link to get it, then save a new offline copy.');$('upGo').textContent='Open the site';$('upGo').hidden=false;act=()=>openU(SITE)}
+    }else m('You’re up to date.');
+  }catch(e){m(isArt?'This online page always has the newest version.':'Couldn’t reach the update site. Check your signal and try again.')}
+  $('upChk').disabled=false;
+});
 }
 {const hh=()=>{const z=(cu.z||100)/100;document.documentElement.style.setProperty('--hh',(document.querySelector('header').offsetHeight/z)+'px')};addEventListener('resize',hh);addEventListener('hashchange',()=>setTimeout(hh,0));new ResizeObserver(hh).observe(document.querySelector('header'));$('zr').addEventListener('input',hh);hh();}
 {
