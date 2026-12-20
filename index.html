@@ -218,6 +218,15 @@ nav button:not([aria-selected=true]){box-shadow:none;background-image:none}
 .pal .sw{width:36px;height:36px;border-radius:12px;flex:none;position:relative;box-shadow:inset 0 0 0 1px rgba(128,128,128,.25)}
 .pal .sw i{position:absolute;right:6px;bottom:6px;width:15px;height:15px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .pal em{display:block;font-style:normal;font-size:10.4px;color:var(--mute);font-weight:500}
+details.day{background:none;box-shadow:none;border:0;padding:0;margin:0 0 4px;border-radius:0}
+details.day>summary{display:flex;align-items:center;gap:9px;list-style:none;padding:9px 12px;margin:0 0 8px;border-radius:14px;background:color-mix(in srgb,var(--sf2) 85%,transparent);border:1px solid color-mix(in srgb,var(--line) 60%,transparent);color:var(--ink);min-height:0}
+details.day>summary::-webkit-details-marker{display:none}
+details.day>summary svg{width:18px;height:18px;flex:none;color:var(--y)}
+details.day>summary b{flex:1;font-size:13px;font-weight:700}
+details.day>summary span{font-size:11.2px;color:var(--mute);font-weight:600;font-variant-numeric:tabular-nums}
+details.day>summary i{width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s;margin:0 2px 0 4px}
+details.day[open]>summary i{transform:rotate(45deg)}
+details.day[open]>summary .fc{display:none}details.day:not([open])>summary .fo{display:none}details.day>.ent{margin-left:10px}
 </style>
 <script>{const k='sandx-theme';let m='auto';try{m=localStorage.getItem(k)||'auto'}catch(e){}const I={auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',dark:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};const ap=()=>{const r=document.documentElement;if(m==='auto')r.removeAttribute('data-theme');else r.dataset.theme=m;const b=document.getElementById('thm');if(b){b.querySelector('svg').innerHTML=I[m];b.setAttribute('aria-label','Theme: '+m)}};ap();addEventListener('DOMContentLoaded',()=>{ap();document.getElementById('thm').addEventListener('click',()=>{m={auto:'light',light:'dark',dark:'auto'}[m];try{localStorage.setItem(k,m)}catch(e){}ap()})})}</script>
 </head>
@@ -460,6 +469,16 @@ let fol=[{id:'g',name:'General'}],view='all',dest='g';
 try{const f=JSON.parse(localStorage.getItem(FK)||'null');if(f&&f.list?.length){fol=f.list;view=f.view||'all';dest=f.dest||'g'}}catch(e){}
 const saveLog=()=>{try{localStorage.setItem(LK,JSON.stringify(log));localStorage.setItem(FK,JSON.stringify({list:fol,view,dest}))}catch(e){}};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const dayOpen=new Map();
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('day'))dayOpen.set(d.dataset.k,d.open)},true);
+function dayWrap(list,unit,fn){
+  const L=list.slice().sort((a,b)=>b.at-a.at),G=[];
+  for(const x of L){const d=new Date(x.at),k=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();let g=G[G.length-1];if(!g||g.k!==k){g={k,d,xs:[]};G.push(g)}g.xs.push(x)}
+  const t=new Date();t.setHours(0,0,0,0);
+  const lab=d=>{const z=new Date(d);z.setHours(0,0,0,0);const n=Math.round((t-z)/864e5);const s=d.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric',year:d.getFullYear()===t.getFullYear()?undefined:'numeric'});return n===0?'Today · '+s:n===1?'Yesterday · '+s:s};
+  const fo='<svg class="fo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H7.5a2 2 0 0 0-1.9 1.4L3 19z"/><path d="M3 19l2.6-7.6A2 2 0 0 1 7.5 10H21l-2.6 7.6a2 2 0 0 1-1.9 1.4H5a2 2 0 0 1-2-2z"/></svg><svg class="fc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+  return G.map((g,i)=>{const open=dayOpen.has(g.k)?dayOpen.get(g.k):i===0;const sum=g.xs.reduce((s,x)=>s+(+x.tot||0),0);
+    return `<details class="day" data-k="${g.k}"${open?' open':''}><summary>${fo}<b>${esc(lab(g.d))}</b><span>${g.xs.length} ${g.xs.length===1?'entry':'entries'} · ${sum.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})} ${unit}</span><i></i></summary>${g.xs.map(fn).join('')}</details>`}).join('')}
 const tfmt=t=>{const s=Math.round(t*60);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const stamp=ms=>new Date(ms).toLocaleString([], {year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 const fid=x=>fol.some(f=>f.id===x.f)?x.f:'g';
@@ -472,7 +491,7 @@ function drawLog(){
   $('fsel').innerHTML=opts(view,1);$('dest').innerHTML=opts(dest,0);
   $('fren').disabled=$('fdel').disabled=view==='all';$('fdel').disabled=view==='all'||view==='g';
   const L=shown();
-  $('ents').innerHTML=L.length?L.slice().reverse().map(x=>`<div class="ent"><h3>${esc(stamp(x.at))}${view==='all'?`<em>${esc(fname(fid(x)))}</em>`:''}</h3><div class="k"><span>${esc(fmt(x.s))} → ${esc(fmt(x.e))} in</span><span>Time ${esc(tfmt(x.t))}</span><span><b>${x.tot.toFixed(2)}</b> bbl</span><span><b>${x.bpm.toFixed(2)}</b> bbl/min</span></div><div class="mv"><select data-mv="${x.at}" aria-label="Move to folder">${opts(fid(x),0)}</select><button type="button" data-at="${x.at}">Delete</button></div></div>`).join(''):'<p class="read">No straps in this folder yet. Fill in a strap on the Calculator tab and tap Log strap.</p>';
+  $('ents').innerHTML=L.length?dayWrap(L,'bbl',x=>`<div class="ent"><h3>${esc(stamp(x.at))}${view==='all'?`<em>${esc(fname(fid(x)))}</em>`:''}</h3><div class="k"><span>${esc(fmt(x.s))} → ${esc(fmt(x.e))} in</span><span>Time ${esc(tfmt(x.t))}</span><span><b>${x.tot.toFixed(2)}</b> bbl</span><span><b>${x.bpm.toFixed(2)}</b> bbl/min</span></div><div class="mv"><select data-mv="${x.at}" aria-label="Move to folder">${opts(fid(x),0)}</select><button type="button" data-at="${x.at}">Delete</button></div></div>`):'<p class="read">No straps in this folder yet. Fill in a strap on the Calculator tab and tap Log strap.</p>';
 }
 const fmsg=t=>{$('fmsg').textContent=t;setTimeout(()=>$('fmsg').textContent='',2500)};
 $('fsel').addEventListener('change',()=>{view=$('fsel').value;if(view!=='all')dest=view;saveLog();drawLog()});
@@ -549,7 +568,7 @@ function gcalc(){
 function gDraw(){
   if(mode==='gas')$('tl').textContent='Log ('+glog.length+')';
   $('pGl').textContent=glog.length?'Last: '+gf(glog[glog.length-1].pd,2)+' MCF/D':'';
-  $('gents').innerHTML=glog.length?glog.slice().reverse().map(x=>`<div class="ent"><h3>${esc(stamp(x.at))}</h3><div class="k"><span>${gf(x.a,2)} → ${gf(x.b,2)} MCF</span><span>Time ${ghf(x.hrs)}</span><span><b>${gf(x.ph,3)}</b> MCF/hr</span><span><b>${gf(x.pd,2)}</b> MCF/D</span></div><button type="button" data-at="${x.at}">Delete</button></div>`).join(''):'<p class="read">No readings logged yet. Fill in the Calculator tab and tap Log reading.</p>';
+  $('gents').innerHTML=glog.length?dayWrap(glog,'MCF',x=>`<div class="ent"><h3>${esc(stamp(x.at))}</h3><div class="k"><span>${gf(x.a,2)} → ${gf(x.b,2)} MCF</span><span>Time ${ghf(x.hrs)}</span><span><b>${gf(x.ph,3)}</b> MCF/hr</span><span><b>${gf(x.pd,2)}</b> MCF/D</span></div><button type="button" data-at="${x.at}">Delete</button></div>`):'<p class="read">No readings logged yet. Fill in the Calculator tab and tap Log reading.</p>';
 }
 $('gasV').addEventListener('input',gcalc);$('gasV').addEventListener('change',gcalc);
 $('gclr').addEventListener('click',()=>{for(const i of['g1','g2','gh','gm'])$(i).value='';gcalc()});
@@ -601,7 +620,7 @@ function drawLog(){
   $('bfsel').innerHTML=opts(view,1);$('bdest').innerHTML=opts(dest,0);
   $('bfren').disabled=view==='all';$('bfdel').disabled=view==='all'||view==='g';
   const L=shown();
-  $('bents').innerHTML=L.length?L.slice().reverse().map(x=>`<div class="ent"><h3>${esc(stamp(x.at))}${view==='all'?`<em>${esc(fname(fid(x)))}</em>`:''}</h3><div class="k"><span>${esc(fmt(x.s))} → ${esc(fmt(x.e))} in</span><span>Time ${esc(tfmt(x.t))}</span><span><b>${x.tot.toFixed(2)}</b> bbl</span><span><b>${x.bpm.toFixed(2)}</b> bbl/min</span></div><div class="mv"><select data-mv="${x.at}" aria-label="Move to folder">${opts(fid(x),0)}</select><button type="button" data-at="${x.at}">Delete</button></div></div>`).join(''):'<p class="read">No straps in this folder yet. Fill in a strap on the Calculator tab and tap Log strap.</p>';
+  $('bents').innerHTML=L.length?dayWrap(L,'bbl',x=>`<div class="ent"><h3>${esc(stamp(x.at))}${view==='all'?`<em>${esc(fname(fid(x)))}</em>`:''}</h3><div class="k"><span>${esc(fmt(x.s))} → ${esc(fmt(x.e))} in</span><span>Time ${esc(tfmt(x.t))}</span><span><b>${x.tot.toFixed(2)}</b> bbl</span><span><b>${x.bpm.toFixed(2)}</b> bbl/min</span></div><div class="mv"><select data-mv="${x.at}" aria-label="Move to folder">${opts(fid(x),0)}</select><button type="button" data-at="${x.at}">Delete</button></div></div>`):'<p class="read">No straps in this folder yet. Fill in a strap on the Calculator tab and tap Log strap.</p>';
 }
 bDraw=drawLog;
 const fmsg=t=>{$('bfmsg').textContent=t;setTimeout(()=>$('bfmsg').textContent='',2500)};
@@ -676,7 +695,7 @@ function drawLog(){
   $('sfsel').innerHTML=opts(view,1);$('sdest').innerHTML=opts(dest,0);
   $('sfren').disabled=view==='all';$('sfdel').disabled=view==='all'||view==='g';
   const L=shown();
-  $('sents').innerHTML=L.length?L.slice().reverse().map(x=>`<div class="ent"><h3>${esc(stamp(x.at))}${view==='all'?`<em>${esc(fname(fid(x)))}</em>`:''}</h3><div class="wl">${x.w.map(w=>`<span class="wb">${esc(w.n)}</span><span class="wb">${f2(w.b)} bbl</span>`+(w.t&&w.t.length?w.t.map(t=>`<span class="tl">${esc(t.n)}</span><span class="tl">${f2(t.b)}</span>`).join(''):'')).join('')}</div><div class="st"><span>Total</span><span><b>${f2(x.tot)}</b> bbl</span></div><div class="mv3"><select data-mv="${x.at}" aria-label="Move to folder">${opts(fid(x),0)}</select><button type="button" data-tx="${x.at}">Text</button><button type="button" data-at="${x.at}">Delete</button></div></div>`).join(''):'<p class="read">No totals logged yet. Fill in the Calculator tab and tap Log total.</p>';
+  $('sents').innerHTML=L.length?dayWrap(L,'bbl',x=>`<div class="ent"><h3>${esc(stamp(x.at))}${view==='all'?`<em>${esc(fname(fid(x)))}</em>`:''}</h3><div class="wl">${x.w.map(w=>`<span class="wb">${esc(w.n)}</span><span class="wb">${f2(w.b)} bbl</span>`+(w.t&&w.t.length?w.t.map(t=>`<span class="tl">${esc(t.n)}</span><span class="tl">${f2(t.b)}</span>`).join(''):'')).join('')}</div><div class="st"><span>Total</span><span><b>${f2(x.tot)}</b> bbl</span></div><div class="mv3"><select data-mv="${x.at}" aria-label="Move to folder">${opts(fid(x),0)}</select><button type="button" data-tx="${x.at}">Text</button><button type="button" data-at="${x.at}">Delete</button></div></div>`):'<p class="read">No totals logged yet. Fill in the Calculator tab and tap Log total.</p>';
 }
 stDraw=drawLog;
 const fmsg=t=>{$('sfmsg').textContent=t;setTimeout(()=>$('sfmsg').textContent='',2500)};
@@ -693,7 +712,7 @@ $('slogb').addEventListener('click',()=>{if(!cur)return;log.push({at:Date.now(),
 wells();drawLog();
 }
 {
-const WEBV=12,SITE='https://johnsonsaisolutions.github.io/strap-bpm-calculator/';
+const WEBV=13,SITE='https://johnsonsaisolutions.github.io/strap-bpm-calculator/';
 const A=window.AndroidApp&&AndroidApp.version?AndroidApp:null;
 let me=null;try{if(A)me=JSON.parse(A.version())}catch(e){}
 const isSite=/github\.io$/.test(location.hostname),isArt=!!window.claude&&!isSite&&!A;
