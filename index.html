@@ -718,7 +718,7 @@ $('slogb').addEventListener('click',()=>{if(!cur)return;log.push({at:Date.now(),
 wells();drawLog();
 }
 {
-const WEBV=14,SITE='https://johnsonsaisolutions.github.io/strap-bpm-calculator/';
+const WEBV=15,SITE='https://johnsonsaisolutions.github.io/strap-bpm-calculator/';
 const A=window.AndroidApp&&AndroidApp.version?AndroidApp:null;
 let me=null;try{if(A)me=JSON.parse(A.version())}catch(e){}
 const isSite=/github\.io$/.test(location.hostname),isArt=!!window.claude&&!isSite&&!A;
@@ -727,6 +727,7 @@ const m=t=>{$('upMsg').textContent=t};
 let act=null;
 const openU=u=>{if(A&&A.open)A.open(u);else{const w=window.open(u,'_blank');if(!w)location.href=u}};
 async function webUpdate(){m('Updating…');try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.update();const w=r.installing||r.waiting;if(w&&w.state!=='activated')await new Promise(res=>{w.addEventListener('statechange',()=>{if(w.state==='activated')res()});setTimeout(res,8000)})}}catch(e){}location.reload()}
+window.fcUpd=p=>{p=+p;if(p<0){m('Download failed. Check your signal and tap the button to try again.');$('upGo').disabled=false}else if(p>=100){m('Downloaded. Tap Update on the install screen. Your logs stay.');$('upGo').disabled=false}else m('Downloading… '+p+'%')};
 $('upGo').addEventListener('click',()=>{if(act)act()});
 $('upChk').addEventListener('click',async()=>{
   $('upGo').hidden=true;act=null;$('upW').textContent='';m('Checking…');$('upChk').disabled=true;
@@ -736,7 +737,7 @@ $('upChk').addEventListener('click',async()=>{
     if(v.watch)$('upW').innerHTML='Galaxy Watch app: newest is v'+esc(v.watch.version)+'. <a href="#" id="upWl">Download it</a> and install it with Wear Installer.';
     const wl=$('upWl');if(wl)wl.addEventListener('click',e=>{e.preventDefault();openU(v.watch.url||SITE+'Field-Calc-Watch.apk')});
     if(me){
-      if(v.phone&&v.phone.code>me.code){m('Version '+v.phone.version+' is available. You have '+me.name+'. Download it, then tap the file to install it over this one. Your logs stay.');$('upGo').textContent='Download v'+v.phone.version;$('upGo').hidden=false;act=()=>openU(v.phone.url||SITE+'FieldCalc.apk')}
+      if(v.phone&&v.phone.code>me.code){const u=v.phone.url||SITE+'FieldCalc.apk',ver=v.phone.version,inApp=!!(A&&A.update);m('Version '+ver+' is available. You have '+me.name+'. '+(inApp?'Tap below to download and install it. Your logs stay.':'Download it, then tap the file to install it over this one. Your logs stay.'));$('upGo').textContent=(inApp?'Download & install v':'Download v')+ver;$('upGo').hidden=false;$('upGo').disabled=false;act=inApp?()=>{const r=A.update(u,ver);if(r==='perm')m('Turn on "Allow from this source" for Field Calc on the screen that just opened, then come back and tap the button again.');else if(r==='ok'){m('Downloading v'+ver+'… 0%');$('upGo').disabled=true}else if(r==='busy')m('Already downloading…');else{m('Couldn’t start the download, so it’s opening in your browser instead.');openU(u)}}:()=>openU(u)}
       else m('You’re up to date (v'+me.name+').');
     }else if(isArt){m('You’re on the newest version.')}
     else if(v.web>WEBV){
