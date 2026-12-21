@@ -227,6 +227,10 @@ details.day>summary span{font-size:11.2px;color:var(--mute);font-weight:600;font
 details.day>summary i{width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s;margin:0 2px 0 4px}
 details.day[open]>summary i{transform:rotate(45deg)}
 details.day[open]>summary .fc{display:none}details.day:not([open])>summary .fo{display:none}details.day>.ent{margin-left:10px}
+.qt{display:flex;align-items:center;gap:6px;margin-top:8px;clear:both}
+.qt span{flex:1;font-size:10.4px;color:var(--mute);font-weight:600;letter-spacing:.02em}
+.qt button{width:auto;height:30px;padding:0 14px;font-size:12px;background:var(--sf2);color:var(--ink);box-shadow:none;background-image:none;border:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.qt button.on{background:var(--y);color:var(--on);border-color:transparent}
 </style>
 <script>{const k='sandx-theme';let m='auto';try{m=localStorage.getItem(k)||'auto'}catch(e){}const I={auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',dark:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};const ap=()=>{const r=document.documentElement;if(m==='auto')r.removeAttribute('data-theme');else r.dataset.theme=m;const b=document.getElementById('thm');if(b){b.querySelector('svg').innerHTML=I[m];b.setAttribute('aria-label','Theme: '+m)}};ap();addEventListener('DOMContentLoaded',()=>{ap();document.getElementById('thm').addEventListener('click',()=>{m={auto:'light',light:'dark',dark:'auto'}[m];try{localStorage.setItem(k,m)}catch(e){}ap()})})}</script>
 </head>
@@ -249,6 +253,7 @@ details.day[open]>summary .fc{display:none}details.day:not([open])>summary .fo{d
   <legend>Timer</legend>
   <div id="tw" class="tg"><div id="clock">0:00</div>
   <div class="row"><button id="go" type="button">Start timer</button><button id="rst" type="button" class="alt">Reset</button></div></div>
+  <div class="qt" data-m="m" data-s="sec"><span>Fill in time it took</span><button type="button" data-q="3">3 min</button><button type="button" data-q="5">5 min</button></div>
 </fieldset>
 
 <fieldset>
@@ -346,6 +351,7 @@ details.day[open]>summary .fc{display:none}details.day:not([open])>summary .fo{d
   <legend>Timer</legend>
   <div class="tg"><div id="bclock">0:00</div>
   <div class="row"><button id="bgo" type="button">Start timer</button><button id="brst" type="button" class="alt">Reset</button></div></div>
+  <div class="qt" data-m="bm" data-s="bsec"><span>Fill in time it took</span><button type="button" data-q="3">3 min</button><button type="button" data-q="5">5 min</button></div>
 </fieldset>
 <fieldset>
   <legend>Time it took</legend>
@@ -712,7 +718,7 @@ $('slogb').addEventListener('click',()=>{if(!cur)return;log.push({at:Date.now(),
 wells();drawLog();
 }
 {
-const WEBV=13,SITE='https://johnsonsaisolutions.github.io/strap-bpm-calculator/';
+const WEBV=14,SITE='https://johnsonsaisolutions.github.io/strap-bpm-calculator/';
 const A=window.AndroidApp&&AndroidApp.version?AndroidApp:null;
 let me=null;try{if(A)me=JSON.parse(A.version())}catch(e){}
 const isSite=/github\.io$/.test(location.hostname),isArt=!!window.claude&&!isSite&&!A;
@@ -753,6 +759,12 @@ $('thm').addEventListener('click',()=>setTimeout(bar,30));
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>setTimeout(bar,30));
 $('ts').addEventListener('click',drawPals);
 drawPals();bar();
+}
+{
+const qs=document.querySelectorAll('.qt');
+const mark=()=>qs.forEach(q=>{const m=$(q.dataset.m).value.trim(),s=$(q.dataset.s).value.trim();q.querySelectorAll('button').forEach(b=>b.classList.toggle('on',m===b.dataset.q&&(s===''||+s===0)))});
+qs.forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const m=$(q.dataset.m),s=$(q.dataset.s);m.value=b.dataset.q;s.value='';m.dispatchEvent(new Event('input',{bubbles:true}));mark()}));
+document.addEventListener('input',mark);document.addEventListener('click',e=>{if(e.target.closest('#clr,#bclr'))setTimeout(mark,0)});mark();
 }
 {const hh=()=>{const z=(cu.z||100)/100;document.documentElement.style.setProperty('--hh',(document.querySelector('header').offsetHeight/z)+'px')};addEventListener('resize',hh);addEventListener('hashchange',()=>setTimeout(hh,0));new ResizeObserver(hh).observe(document.querySelector('header'));$('zr').addEventListener('input',hh);hh();}
 {
